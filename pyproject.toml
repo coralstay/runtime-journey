@@ -1,0 +1,17 @@
+[project]
+name = "runtime-journey"
+version = "0.1.0"
+description = "JVM · CPython · LLVM 을 같은 질문으로 함께 공부하는 실습 저장소"
+requires-python = ">=3.14"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["labs/cpython/tests", "labs/llvm/tests", "labs/build/tests"]
+pythonpath = ["labs/cpython"]
+addopts = "-ra --import-mode=importlib"
+markers = [
+    "llvm: Homebrew LLVM 도구(clang, opt, FileCheck)가 필요한 테스트",
+]

@@ -1,0 +1,27 @@
+# Gradle / Java
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+*.class
+
+# Python / uv
+.venv/
+__pycache__/
+.pytest_cache/
+
+# LLVM / C 산출물 (make 로 다시 만든다)
+labs/llvm/out/
+labs/build/make/out/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Obsidian (vault 설정 중 개인 상태만 제외)
+notes/.obsidian/workspace*.json
+notes/.obsidian/cache
+notes/.trash/
+
+# macOS
+.DS_Store

@@ -1,0 +1,55 @@
+"""도구: C 파일을 clang 으로 LLVM IR 로 바꿔 문자열로 돌려준다.
+
+테스트에서 픽스처로 쓴다.
+
+    def test_예시(ir):
+        text = ir("q02/add.c", "-O2")         # labs/llvm/q02/add.c → IR 문자열
+        assert "add nsw i32" in text
+
+    def test_경고(clang_warnings):
+        err = clang_warnings("q03/evaluation_order.c", "-Wunsequenced")
+
+LLVM 위치는 환경 변수 LLVM_BIN (기본 /opt/homebrew/opt/llvm/bin). 없으면 테스트를 건너뛴다.
+"""
+
+import os
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+LAB = Path(__file__).resolve().parent.parent
+LLVM_BIN = Path(os.environ.get("LLVM_BIN", "/opt/homebrew/opt/llvm/bin"))
+CLANG = LLVM_BIN / "clang"
+
+
+def pytest_collection_modifyitems(items):
+    for item in items:
+        if Path(str(item.fspath)).is_relative_to(LAB):
+            item.add_marker(pytest.mark.llvm)
+
+
+@pytest.fixture
+def ir():
+    if not CLANG.exists() and not shutil.which("clang"):
+        pytest.skip(f"clang 없음: {CLANG}")
+
+    def emit(c_file: str, opt_level: str = "-O0", *extra: str) -> str:
+        cmd = [str(CLANG), "-S", "-emit-llvm", opt_level, "-fno-discard-value-names", *extra,
+               str(LAB / c_file), "-o", "-"]
+        return subprocess.run(cmd, check=True, capture_output=True, text=True).stdout
+
+    return emit
+
+
+@pytest.fixture
+def clang_warnings():
+    if not CLANG.exists():
+        pytest.skip(f"clang 없음: {CLANG}")
+
+    def warn(c_file: str, *flags: str) -> str:
+        cmd = [str(CLANG), "-fsyntax-only", *flags, str(LAB / c_file)]
+        return subprocess.run(cmd, capture_output=True, text=True).stderr
+
+    return warn
