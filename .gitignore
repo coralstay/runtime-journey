@@ -1,6 +1,8 @@
 # Gradle / Java
 .gradle/
-build/
+/build/
+/labs/jvm/build/
+/labs/build/gradle/build/
 !gradle/wrapper/gradle-wrapper.jar
 *.class
 

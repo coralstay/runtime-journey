@@ -21,8 +21,10 @@ import java.util.stream.Stream;
  *   <li>링크 없음, 고아 노트: zettel에서 나가는 링크가 없거나, 그 zettel을 링크하는 노트가 없음
  *   <li>요약 없음: 코넬 노트의 ## Summary 가 비어 있음
  *   <li>지도 누락: JLS/JVMS/PyRef 코넬 노트인데 장 지도에서 그 절이 체크·링크되지 않음
+ *   <li>가설 노트: quest 링크가 없음, verdict 값이 틀림, 판정을 내렸는데 "내 모델"이 비어 있음,
+ *       틀림·부분인데 "어긋난 곳"이나 "고친 모델"이 비어 있음
  * </ul>
- * 마지막에 퀘스트 상태와 스펙별 진행률을 출력한다.
+ * 마지막에 퀘스트 상태, 가설 판정 집계, 스펙별 진행률을 출력한다.
  */
 public class CheckNotes {
 
@@ -90,11 +92,13 @@ public class CheckNotes {
             }
           }
         }
+        case "hypothesis" -> checkHypothesis(root, n, errors);
         default -> {}
       }
     }
 
     printQuests(notes);
+    printHypotheses(notes);
     printProgress(notes);
 
     Map<String, Integer> counts = new TreeMap<>();
@@ -121,6 +125,55 @@ public class CheckNotes {
     for (String s : List.of("doing", "todo", "done", "planned")) {
       if (byStatus.containsKey(s)) System.out.printf("  %-8s %s%n", s, String.join(" ", byStatus.get(s)));
     }
+  }
+
+  static final Set<String> VERDICTS = Set.of("open", "맞음", "틀림", "부분");
+
+  static void checkHypothesis(Path root, Note n, List<String> errors) {
+    String where = rel(root, n);
+    if (!n.meta().getOrDefault("quest", "").contains("[[")) {
+      errors.add("퀘스트 없음 " + where + " (frontmatter quest: \"[[Q03 평가 순서]]\" 처럼 링크)");
+    }
+    String verdict = n.meta().getOrDefault("verdict", "");
+    if (!VERDICTS.contains(verdict)) {
+      errors.add("판정 값     " + where + " (verdict 는 open | 맞음 | 틀림 | 부분, 지금: '" + verdict + "')");
+      return;
+    }
+    if (!verdict.equals("open") && section(n.text(), "내 모델").isBlank()) {
+      errors.add("모델 없음   " + where + " (판정을 내렸는데 ## 내 모델 이 비어 있음: 무엇을 시험했나?)");
+    }
+    if (verdict.equals("틀림") || verdict.equals("부분")) {
+      if (section(n.text(), "어긋난 곳").isBlank()) {
+        errors.add("관찰 없음   " + where + " (" + verdict + "인데 ## 어긋난 곳 이 비어 있음)");
+      }
+      if (section(n.text(), "고친 모델").isBlank()) {
+        errors.add("고친 모델 없음 " + where + " (" + verdict + "인데 ## 고친 모델 이 비어 있음)");
+      }
+    }
+  }
+
+  /** 예측 표의 마지막 칸(판정)이 ✓ ✗ △ 인 줄을 센다. */
+  static void printHypotheses(List<Note> notes) {
+    Map<String, Integer> verdicts = new TreeMap<>();
+    Map<String, Integer> marks = new TreeMap<>();
+    for (Note n : notes) {
+      if (!n.type().equals("hypothesis")) continue;
+      verdicts.merge(n.meta().getOrDefault("verdict", "?"), 1, Integer::sum);
+      for (String line : section(n.text(), "예측").lines().toList()) {
+        String[] cells = line.trim().split("\\|");
+        if (cells.length < 2) continue;
+        String last = cells[cells.length - 1].trim();
+        if (List.of("✓", "✗", "△").contains(last)) marks.merge(last, 1, Integer::sum);
+      }
+    }
+    System.out.println("가설");
+    if (verdicts.isEmpty()) {
+      System.out.println("  아직 없음 (notes/10-hypothesis/ 에 _templates/hypothesis 로 만든다)");
+      return;
+    }
+    System.out.println("  노트   " + verdicts);
+    System.out.printf("  예측   맞음 ✓ %d · 틀림 ✗ %d · 부분 △ %d   (✗ 하나 = 모델을 고칠 기회 하나)%n",
+        marks.getOrDefault("✓", 0), marks.getOrDefault("✗", 0), marks.getOrDefault("△", 0));
   }
 
   static void printProgress(List<Note> notes) {

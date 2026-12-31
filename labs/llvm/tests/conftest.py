@@ -9,6 +9,9 @@
     def test_경고(clang_warnings):
         err = clang_warnings("q03/evaluation_order.c", "-Wunsequenced")
 
+    def test_실행(run_c):
+        out = run_c(["q03/order_main.c", "q03/evaluation_order.c"], "-O2")   # 함께 컴파일해 실행한 표준 출력
+
 LLVM 위치는 환경 변수 LLVM_BIN (기본 /opt/homebrew/opt/llvm/bin). 없으면 테스트를 건너뛴다.
 """
 
@@ -53,3 +56,18 @@ def clang_warnings():
         return subprocess.run(cmd, capture_output=True, text=True).stderr
 
     return warn
+
+
+@pytest.fixture
+def run_c(tmp_path):
+    if not CLANG.exists():
+        pytest.skip(f"clang 없음: {CLANG}")
+
+    def run(c_files: str | list[str], *flags: str) -> str:
+        files = [c_files] if isinstance(c_files, str) else list(c_files)
+        exe = tmp_path / Path(files[0]).stem
+        subprocess.run([str(CLANG), *flags, *(str(LAB / f) for f in files), "-o", str(exe)],
+                       check=True, capture_output=True, text=True)
+        return subprocess.run([str(exe)], check=True, capture_output=True, text=True).stdout
+
+    return run
