@@ -47,7 +47,7 @@ printf 'container id=%s\n' "$RJ_Q26_ID"
 docker inspect --format 'id={{.Id}} network={{.HostConfig.NetworkMode}} ports={{json .HostConfig.PortBindings}}' "$RJ_Q26_ID"
 ```
 
-ID가 비어 있거나 network가 `none`이 아니면 더 진행하지 않습니다. readiness가 확인된 뒤에만 `docker exec`를 실행합니다.
+ID가 비어 있거나 network가 `none`이 아니면 더 진행하지 않습니다. PostgreSQL 이미지가 선언한 익명 데이터 volume은 이 새 컨테이너 전용이며 host 경로나 기존 데이터를 연결하지 않습니다. 아래 정리에서 새 컨테이너 ID와 함께 `-v`를 사용하면 그 컨테이너에 속한 익명 volume만 제거됩니다. readiness가 확인된 뒤에만 `docker exec`를 실행합니다.
 
 ```bash
 for attempt in $(seq 1 30); do

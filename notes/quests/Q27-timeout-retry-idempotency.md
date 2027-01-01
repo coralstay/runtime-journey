@@ -35,7 +35,13 @@ runtimes: [cpython]
 
 ## 실험 A — 관찰 가능한 로컬 요청 처리기
 
-IntelliJ에서 **비공개 작업 복사본의** `labs/practical/q27_server.py`를 직접 만들고 다음 코드를 입력합니다. 공개 기준 저장소의 파일이나 `labs/`는 변경하지 않습니다. 포트 `8766`은 사용 가능한지 확인하고, 서버는 `127.0.0.1`에만 바인딩합니다.
+IntelliJ에서 **비공개 작업 복사본의** `labs/practical/q27_server.py`를 직접 만들고 다음 코드를 입력합니다. 공개 기준 저장소의 파일이나 `labs/`는 변경하지 않습니다. 먼저 Project 창에서 `labs/practical` 디렉터리를 만들거나 저장소 루트 터미널에서 다음을 실행합니다.
+
+```bash
+mkdir -p labs/practical
+```
+
+포트 `8766`은 사용 가능한지 확인하고, 서버는 `127.0.0.1`에만 바인딩합니다.
 
 ```python
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -112,16 +118,29 @@ class Handler(BaseHTTPRequestHandler):
 ThreadingHTTPServer(("127.0.0.1", 8766), Handler).serve_forever()
 ```
 
-먼저 실행 오류·포트 충돌을 확인하고, 별도 IntelliJ terminal에서 아래 요청을 실행합니다. `curl`의 종료 상태와 서버의 실제 상태를 따로 기록합니다. 첫 요청의 짧은 timeout은 의도한 실험 조건이지만, server가 시작하지 않은 경우 이를 timeout/retry 동작으로 해석하지 않습니다.
+코드를 저장한 뒤 포트 listener를 확인합니다. 이미 사용 중이면 기존 프로세스를 종료하지 말고 코드의 port와 아래 URL을 같은 새 포트로 바꿉니다.
+
+```bash
+lsof -nP -iTCP:8766 -sTCP:LISTEN
+```
+
+IntelliJ terminal A에서 서버를 실행하고 실행 상태로 둡니다.
+
+```bash
+python3 labs/practical/q27_server.py
+```
+
+서버가 시작된 뒤 별도 IntelliJ terminal B에서 아래 요청을 실행합니다. `curl`의 종료 상태와 서버의 실제 상태를 따로 기록합니다. 첫 요청의 짧은 timeout은 의도한 실험 조건이지만, server가 시작하지 않은 경우 이를 timeout/retry 동작으로 해석하지 않습니다.
 
 ```bash
 curl -i --max-time 1 -X POST http://127.0.0.1:8766/charge \
   -H 'Content-Type: application/json' -H 'Idempotency-Key: order-001' \
   -d '{"amount_cents":500}'
 printf 'curl exit=%s\n' "$?"
+curl -i http://127.0.0.1:8766/state
 ```
 
-`curl`이 끝난 뒤 같은 key와 같은 body를 다시 보내고, 이후 `/state`를 조회합니다. 그 다음 같은 key에 다른 금액을 보내는 경우와 새 key를 쓰는 경우를 각각 별도로 예측·실행합니다.
+첫 요청 timeout 직후 `/state`에서 서버 내부 상태를 관찰하고, 그 결과를 기록한 다음 같은 key와 같은 body를 재전송합니다. 재시도 뒤에도 `/state`를 조회합니다. 그 다음 같은 key에 다른 금액을 보내는 경우와 새 key를 쓰는 경우를 각각 별도로 예측·실행합니다.
 
 ```bash
 curl -i --max-time 5 -X POST http://127.0.0.1:8766/charge \

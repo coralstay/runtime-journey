@@ -19,7 +19,7 @@ Runtime Journey는 교안과 실험 도구를 보관하는 기준 저장소입�
 
 ## 진행 가능한 카드와 순서
 
-기본 실험 경로는 Q00 → Q01 → Q02 → Q03입니다. Q04–Q13에는 각 주제의 **첫 따라 하기** 구간이 있지만, frontmatter의 `planned`는 전체 교안이 완성되지 않았다는 뜻입니다. Q14·Q15는 데이터 서버 실험의 시작이고, Q16–Q20은 JVM 진단·C++ 메모리 도구·DB 운영을 더 깊게 관찰합니다. Q21–Q23은 PostgreSQL PITR/replication failover와 Valkey Sentinel failover를, Q24는 복구 절차의 table-top·game day 설계를 다룹니다. 새 Q25–Q29는 배포·schema migration·요청 재시도·관측/부하·최소 권한의 공백을 개별 실험으로 보완하고, Q30은 이 항목들을 tabletop과 승인된 non-production 팀 훈련으로 연결합니다. Q31은 Java/JVM의 timeout·멱등성·worker thread 관찰을 Q27·Q28의 Python 실험과 비교합니다. 각 카드의 범위와 미검증 조건을 확인하세요.
+기본 실험 경로는 Q00 → Q01 → Q02 → Q03입니다. Q04–Q13에는 각 주제의 **첫 따라 하기** 구간이 있지만, frontmatter의 `planned`는 전체 교안이 완성되지 않았다는 뜻입니다. Q14·Q15는 데이터 서버 실험의 시작이고, Q16–Q20은 JVM 진단·C++ 메모리 도구·DB 운영을 더 깊게 관찰합니다. Q21–Q23은 PostgreSQL PITR/replication failover와 Valkey Sentinel failover를, Q24는 복구 절차의 table-top·game day 설계를 다룹니다. 새 Q25–Q29는 배포·schema migration·요청 재시도·관측/부하·최소 권한의 공백을 개별 실험으로 보완하고, Q30은 이 항목들을 tabletop과 승인된 non-production 팀 훈련으로 연결합니다. Q31은 Java/JVM 서비스의 요청 신뢰성을 직접 관찰합니다. Q27은 Python 기준 실험이며 Q31과 비교할 수 있지만, 둘은 Q31의 필수 선수 과목이 아닙니다. Q28의 사용자 지표·제한 부하는 별도 주제입니다. 각 카드의 범위와 미검증 조건을 확인하세요.
 
 ## 작업 환경과 필요한 도구
 
@@ -46,7 +46,7 @@ Runtime Journey는 교안과 실험 도구를 보관하는 기준 저장소입�
 8. **다음 카드로 이동하기**: Q00 다음은 Q01 → Q02 → Q03입니다. 각 카드에서 같은 과정을 반복하되, `labs/` 코드 입력과 실행 명령은 해당 카드 지시를 따릅니다. Q01 이후 `make q Q=01`처럼 실행하는 명령도 저장소 루트에서 입력합니다. 각 카드의 추가 질문은 한 번에 하나씩 선택하면 됩니다.
 9. **질문과 복습 남기기**: 타이핑 중 떠오른 질문은 개인 보관함의 inbox에 짧게 남깁니다. 원문을 읽고 정리할 때는 개인 Cornell 노트, 실험 뒤 살아남거나 고친 주장은 개인 zettel에 기록합니다. 저장소의 `notes/`에 개인 기록을 만들지 마세요. 처음부터 모든 종류의 노트를 만들 필요는 없습니다.
 
-Q04–Q13은 주제별 첫 실험부터 해 볼 수 있지만 전체 교안은 계획 단계입니다. Q14·Q15는 PostgreSQL·Valkey 시작 실험이고 Q19·Q20은 각각 질의/운영 진단과 메모리/복구를 확장합니다. Q21은 PostgreSQL PITR, Q22는 PostgreSQL streaming replication failover, Q23은 Valkey Sentinel failover를 격리 환경에서 진행합니다. Q16·Q17은 JVM 진단, Q18은 C++ 객체 수명과 sanitizer를 다룹니다. Q25는 배포·롤백, Q26은 schema migration, Q27은 Python timeout·retry·멱등성, Q28은 관측·제한 부하, Q29는 최소 권한을 작은 실험으로 연습합니다. Q31은 Java/JVM에서 같은 요청 신뢰성 문제와 thread dump를 관찰합니다. Q24와 Q30은 각각 복구와 변경·운영 대응을 tabletop 및 승인된 훈련으로 연결합니다. 어떤 단일 카드도 해당 기술 전체나 실무 숙련을 한 번에 가르치지 않습니다. Q04–Q13의 남은 범위는 아래 [[#Q04–Q13 계획 카드가 아직 미완성인 이유|계획표]]에서 확인할 수 있습니다.
+Q04–Q13은 주제별 첫 실험부터 해 볼 수 있지만 전체 교안은 계획 단계입니다. Q14·Q15는 PostgreSQL·Valkey 시작 실험이고 Q19·Q20은 각각 질의/운영 진단과 메모리/복구를 확장합니다. Q21은 PostgreSQL PITR, Q22는 PostgreSQL streaming replication failover, Q23은 Valkey Sentinel failover를 격리 환경에서 진행합니다. Q16·Q17은 JVM 진단, Q18은 C++ 객체 수명과 sanitizer를 다룹니다. Q25는 배포·롤백, Q26은 schema migration, Q27은 Python timeout·retry·멱등성, Q28은 관측·제한 부하, Q29는 최소 권한을 작은 실험으로 연습합니다. Q31은 Java/JVM에서 같은 요청 신뢰성 문제와 thread dump를 관찰하며, Q27 뒤 비교 카드로 진행할 수 있지만 Q27·Q28은 필수 선행 조건이 아닙니다. Q24와 Q30은 각각 복구와 변경·운영 대응을 tabletop 및 승인된 훈련으로 연결합니다. 어떤 단일 카드도 해당 기술 전체나 실무 숙련을 한 번에 가르치지 않습니다. Q04–Q13의 남은 범위는 아래 [[#Q04–Q13 계획 카드가 아직 미완성인 이유|계획표]]에서 확인할 수 있습니다.
 
 한 실험이 끝나면 개인 가설 노트의 남은 질문을 확인하고, 카드의 비틀어 보기를 다음 실험으로 삼으세요. `make check`와 `make notes`는 현재 작업 복사본의 파일만 점검하며 저장소 밖의 개인 보관함은 읽지 않습니다. 이 명령은 개별 예측 실험을 대신하지 않습니다. 검사 결과에 개인 기록이 없다고 표시되어도 공개본에 기록을 옮겨 넣지 마세요.
 

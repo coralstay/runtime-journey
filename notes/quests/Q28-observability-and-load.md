@@ -35,7 +35,13 @@ runtimes: [cpython]
 
 ## 실험 A — 계측 가능한 loopback 서비스
 
-비공개 작업 복사본에 `labs/practical/q28_server.py`를 직접 만들고 다음 코드를 입력합니다. 포트 `8767`이 비어 있는지 확인하고 `127.0.0.1`에만 바인딩합니다.
+비공개 작업 복사본에 `labs/practical/q28_server.py`를 직접 만들고 다음 코드를 입력합니다. 먼저 Project 창에서 `labs/practical` 디렉터리를 만들거나 저장소 루트 터미널에서 다음을 실행합니다.
+
+```bash
+mkdir -p labs/practical
+```
+
+포트 `8767`이 비어 있는지 확인하고 `127.0.0.1`에만 바인딩합니다.
 
 ```python
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -88,11 +94,32 @@ class Handler(BaseHTTPRequestHandler):
 ThreadingHTTPServer(("127.0.0.1", 8767), Handler).serve_forever()
 ```
 
-실험 전 `/health`, `/work`, `/fail`, `/metrics` 각각의 의미와 어느 경로가 사용자 SLI인지 예측합니다. 한 요청씩 보내고 HTTP 상태, 본문, client latency, 서버 metric의 counter·latency를 대조합니다. toy server의 `errors`는 HTTP status가 500 이상인 요청만 세며, 4xx·성공한 업무 결과의 의미를 정하지 않습니다. health는 readiness 흉내에 불과하며 dependency나 사용자 workflow를 검사하지 않습니다.
+코드를 저장한 뒤 port listener를 확인합니다. 이미 사용 중이면 기존 프로세스를 종료하지 말고 코드의 port와 이후 URL을 같은 새 번호로 바꿉니다.
+
+```bash
+lsof -nP -iTCP:8767 -sTCP:LISTEN
+```
+
+IntelliJ terminal A에서 서버를 실행하고 켜 둡니다.
+
+```bash
+python3 labs/practical/q28_server.py
+```
+
+실험 전 별도 terminal B에서 `/health`, `/work`, `/fail`, `/metrics` 각각의 의미와 어느 경로가 사용자 SLI인지 예측합니다. 한 요청씩 보내고 HTTP 상태, 본문, client latency, 서버 metric의 counter·latency를 대조합니다.
+
+```bash
+curl -i http://127.0.0.1:8767/health
+curl -i http://127.0.0.1:8767/work
+curl -i http://127.0.0.1:8767/fail
+curl -i http://127.0.0.1:8767/metrics
+```
+
+toy server의 `errors`는 HTTP status가 500 이상인 요청만 세며, 4xx·성공한 업무 결과의 의미를 정하지 않습니다. health는 readiness 흉내에 불과하며 dependency나 사용자 workflow를 검사하지 않습니다.
 
 ## 실험 B — 부하 수준을 제한해 비교
 
-별도 IntelliJ terminal에서만 아래 client를 실행합니다. concurrency는 `1`, `4`, `8`만 사용하고 각 수준에서 40개씩, 총 120개 요청을 보냅니다. loopback 이외의 주소를 바꾸지 않고 한 번에 한 수준을 실행합니다.
+부하 client 코드를 비공개 작업 복사본의 `labs/practical/q28_load.py`에 직접 입력합니다. concurrency는 `1`, `4`, `8`만 사용하고 각 수준에서 40개씩, 총 120개 요청을 보냅니다. loopback 이외의 주소를 바꾸지 않습니다.
 
 ```python
 from concurrent.futures import ThreadPoolExecutor
@@ -129,7 +156,15 @@ for concurrency in (1, 4, 8):
            "p50_seconds": p50, "p95_seconds": p95})
 ```
 
-각 수준 전후 `/metrics`를 조회하고 request 수·실패 수·latency 표본과 client 측 측정을 비교합니다. 코드의 p95는 정렬 표본에서 단순 index를 고르는 학습용 근사이며 percentile 정의·보간 방법은 도구마다 다를 수 있습니다. 이 코드는 작은 학습용 요청 generator입니다. 실제 load generator처럼 connection reuse, warm-up, open/closed workload 모델, coordinated omission 보정, 분산 client, 부하 단계 자동 중단을 다루지 않습니다.
+아래처럼 부하 client 앞뒤에서 `/metrics`를 조회합니다. 이 client는 세 concurrency 수준을 연속 실행하므로 server metric은 전체 120개 요청의 전후 누적 차이로 비교합니다. 각 수준별 latency·실패는 client 출력에서 따로 비교합니다.
+
+```bash
+curl -sS http://127.0.0.1:8767/metrics
+python3 labs/practical/q28_load.py
+curl -sS http://127.0.0.1:8767/metrics
+```
+
+코드의 p95는 정렬 표본에서 단순 index를 고르는 학습용 근사이며 percentile 정의·보간 방법은 도구마다 다를 수 있습니다. 이 코드는 작은 학습용 요청 generator입니다. 실제 load generator처럼 connection reuse, warm-up, open/closed workload 모델, coordinated omission 보정, 분산 client, 부하 단계 자동 중단을 다루지 않습니다.
 
 ## 실무 해석
 

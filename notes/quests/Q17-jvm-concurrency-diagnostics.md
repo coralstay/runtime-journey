@@ -154,16 +154,21 @@ public final class ThreadDumpProbe {
 }
 ```
 
-터미널 A에서 출력된 숫자 PID를 터미널 B의 `PID` 변수에 복사합니다. 예시 숫자를 실제 값으로 바꾸며, `<PID>`를 그대로 입력하지 않습니다. 결과 파일은 개인 실습 복사본의 scratch 디렉터리에 남깁니다.
+터미널 A에서 프로그램을 컴파일하고 실행합니다. 출력된 PID를 기록하고, 프로그램이 Enter 입력을 기다리는 동안 터미널 A를 그대로 둡니다.
+
+```bash
+javac -d labs/jvm/scratch/q17/classes labs/jvm/scratch/q17/ThreadDumpProbe.java
+java -cp labs/jvm/scratch/q17/classes journey.q17.ThreadDumpProbe
+```
+
+터미널 B를 열고, A에서 출력된 숫자 PID를 실제 값으로 대입합니다. 예시 숫자를 바꾸며 `<PID>`를 그대로 입력하지 않습니다. 결과 파일은 개인 실습 복사본의 scratch 디렉터리에 남깁니다. 여기서는 JVM을 다시 실행하지 않고, 터미널 A에서 이미 대기 중인 프로세스만 조회합니다.
 
 ```bash
 PID=12345
-javac -d labs/jvm/scratch/q17/classes labs/jvm/scratch/q17/ThreadDumpProbe.java
-java -cp labs/jvm/scratch/q17/classes journey.q17.ThreadDumpProbe
 jcmd "$PID" Thread.print -l > labs/jvm/scratch/q17/thread-dump.txt
 ```
 
-스레드 이름·상태·stack frame을 연결해 읽고, 대기 중인 스레드와 deadlock 증거를 구분합니다. thread dump는 한 시점의 snapshot이며 이후 상태 변화나 애플리케이션 전체의 진행 가능성을 단독으로 증명하지 않습니다.
+스레드 이름·상태·stack frame을 연결해 읽고, 대기 중인 스레드와 deadlock 증거를 구분합니다. 관찰이 끝나면 터미널 A로 돌아가 Enter를 눌러 실험 프로세스를 끝냅니다. thread dump는 한 시점의 snapshot이며 이후 상태 변화나 애플리케이션 전체의 진행 가능성을 단독으로 증명하지 않습니다.
 
 ## 완료 조건과 다음 단계
 

@@ -26,7 +26,7 @@ runtimes: [postgresql]
 
 저장소 밖의 개인 비공개 보관함에 `Q19 가설`을 만들고, 각 명령 묶음 실행 전에 현재 질문의 예측과 근거를 기록합니다.
 
-| PostgreSQL 1 | 같은 질의에서 작은 테이블과 통계가 있는 큰 테이블의 plan을 planner는 어떻게 비교할까? | |
+| PostgreSQL 1 | 이 표본 테이블에서 조건의 선택도와 `ORDER BY`·`LIMIT`은 추정 행 수와 plan에 어떻게 반영될까? | |
 | PostgreSQL 2 | 복합 B-tree index를 추가한 뒤 추정 행 수·실제 행 수·buffer 관찰은 어떻게 달라질까? index scan이 반드시 선택될까? | |
 | PostgreSQL 3 | UPDATE 뒤 tuple·통계·물리 파일 크기에 대해 무엇을 관찰할 수 있을까? `VACUUM (ANALYZE)`와 `VACUUM FULL`은 같은 운영 위험일까? | |
 | PostgreSQL 4 | 세션 대기·blocking PID 관찰은 query plan과 어떤 다른 문제를 설명할까? | |

@@ -87,10 +87,11 @@ PID=12345
 jcmd -l
 jcmd "$PID" GC.heap_info
 jcmd "$PID" VM.native_memory summary
+ps -o pid=,rss=,command= -p "$PID"
 jcmd "$PID" JFR.start name=q16 settings=profile duration=120s filename=labs/jvm/scratch/q16/heap.jfr
 ```
 
-프로그램이 각 checkpoint에서 기다릴 때마다 `GC.heap_info`를 실행하고, 터미널 A에서 Enter를 눌러 다음 단계로 이동합니다. 참조를 지운 뒤에는 `jcmd "$PID" GC.run`을 한 번 요청하고 다시 관찰합니다. `GC.run`은 GC를 요청하는 진단 명령일 뿐, 특정 시점의 수거나 RSS 감소를 보장하지 않습니다. recording이 끝난 뒤 JFR을 요약합니다.
+프로그램이 각 checkpoint에서 기다릴 때마다 `GC.heap_info`, `VM.native_memory summary`, `ps`를 실행해 같은 시점의 관찰값을 기록하고, 터미널 A에서 Enter를 눌러 다음 단계로 이동합니다. macOS `ps`의 `rss`는 process resident set 관찰이며 JVM heap 사용량과 같은 값이 아닙니다. 참조를 지운 뒤에는 `jcmd "$PID" GC.run`을 한 번 요청하고 다시 관찰합니다. `GC.run`은 GC를 요청하는 진단 명령일 뿐, 특정 시점의 수거나 RSS 감소를 보장하지 않습니다. recording이 끝난 뒤 JFR을 요약합니다.
 
 ```bash
 jfr summary labs/jvm/scratch/q16/heap.jfr

@@ -151,6 +151,7 @@ docker exec "$RJ_PG_Q22_STANDBY_ID" psql -U postgres -d postgres \
 
 ```bash
 docker kill "$RJ_PG_Q22_PRIMARY_ID"
+RJ_PG_Q22_FAILURE_DETECTED_AT=$(date +%s)
 ```
 
 primary가 사라진 것과 standby가 여전히 recovery 중인 것은 별개입니다. 역할 상태를 예측한 뒤 standby를 직접 승격합니다.
@@ -163,13 +164,23 @@ docker exec "$RJ_PG_Q22_STANDBY_ID" psql -U postgres -d postgres \
   -c 'SELECT event_id, event_name FROM public.q22_events ORDER BY event_id;'
 ```
 
-기존 primary의 재접속이나 자동 승격은 이 절차에 포함되지 않습니다. 새 primary를 확인하고, event 목록·LSN·실패부터 승격까지 경과 시간을 기록합니다. 원래 primary를 되살려 같은 network에 그냥 연결하면 두 writable primary(split brain)가 될 수 있습니다. 복귀 절차에서는 반드시 fencing 후 재복제 또는 적절한 `pg_rewind` 절차를 설계해야 합니다.
+읽기 확인 뒤 새 primary에 합성 행 하나를 쓰고 같은 행을 다시 읽어, 승격 후 write 경로도 확인합니다. 이 쓰기는 복제 전 장애의 RPO 표본이 아니라 새 primary가 쓰기 가능한지 확인하는 용도입니다.
+
+```bash
+docker exec "$RJ_PG_Q22_STANDBY_ID" psql -U postgres -d postgres \
+  -c "INSERT INTO public.q22_events (event_id, event_name) VALUES (3, 'after-promotion');" \
+  -c "SELECT event_id, event_name FROM public.q22_events WHERE event_id = 3;"
+RJ_PG_Q22_RECOVERED_AT=$(date +%s)
+printf 'measured recovery seconds=%s\n' "$((RJ_PG_Q22_RECOVERED_AT - RJ_PG_Q22_FAILURE_DETECTED_AT))"
+```
+
+기존 primary의 재접속이나 자동 승격은 이 절차에 포함되지 않습니다. 새 primary를 확인하고, event 목록·LSN·실패 감지부터 read/write 확인까지의 경과 시간을 기록합니다. 원래 primary를 되살려 같은 network에 그냥 연결하면 두 writable primary(split brain)가 될 수 있습니다. 복귀 절차에서는 반드시 fencing 후 재복제 또는 적절한 `pg_rewind` 절차를 설계해야 합니다.
 
 ## 복구 목표와 관찰 범위
 
-- RTO 실험 시계는 primary 소실을 감지한 시점에 시작하고, 새 primary의 readiness와 read/write 검사가 통과한 시점에 멈추도록 미리 정의합니다.
+- RTO 실험 시계는 primary 소실을 감지한 시점에 시작하고, 새 primary의 readiness와 위의 read/write 검사가 통과한 시점에 멈추도록 미리 정의합니다.
 - 데이터 손실 분석에는 primary가 응답한 마지막 event, standby에서 확인된 마지막 event, 각 event의 client acknowledgment와 시간, `replay_lsn`을 함께 기록합니다. LSN 값 하나는 업무상 데이터 손실량을 바로 뜻하지 않습니다.
-- 이번 구성은 asynchronous streaming replication입니다. 단 한 번의 복제 관찰로 동기 복제·무손실·자동 failover를 주장하지 않습니다.
+- 이번 구성은 asynchronous streaming replication입니다. 이 순서는 복제 상태와 이번 실행에서 복구된 event를 비교할 뿐, replay가 늦은 정확한 시점에 장애를 주입하지 않으므로 최악의 손실량이나 production RPO를 측정하지 않습니다. 단 한 번의 복제 관찰로 동기 복제·무손실·자동 failover를 주장하지 않습니다.
 - 실험에는 fencing agent, connection pool 재구성, DNS/VIP 전환, backup restore, 재합류·failback, quorum manager, production load가 없습니다.
 
 ## 안전 종료

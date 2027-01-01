@@ -46,7 +46,7 @@ printf 'container id=%s\n' "$RJ_Q29_ID"
 docker inspect --format 'id={{.Id}} network={{.HostConfig.NetworkMode}} ports={{json .HostConfig.PortBindings}}' "$RJ_Q29_ID"
 ```
 
-ID가 비거나 network가 `none`이 아니면 멈춥니다. readiness 확인 후에만 접속합니다.
+ID가 비거나 network가 `none`이 아니면 멈춥니다. PostgreSQL 이미지가 선언한 익명 data volume은 이 새 컨테이너 전용이며 host 경로나 기존 데이터를 연결하지 않습니다. 아래 정리에서 이 컨테이너 ID와 함께 `-v`를 사용하면 해당 익명 volume만 제거됩니다. readiness 확인 후에만 접속합니다.
 
 ```bash
 for attempt in $(seq 1 30); do
@@ -68,6 +68,8 @@ docker exec -it "$RJ_Q29_ID" psql -U postgres -d postgres
 CREATE ROLE q29_owner NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE;
 CREATE ROLE q29_reader LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE;
 CREATE ROLE q29_writer LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE;
+CREATE ROLE q29_schema_only LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE;
+CREATE ROLE q29_table_without_schema LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE;
 CREATE DATABASE q29 OWNER q29_owner;
 ```
 
@@ -91,26 +93,32 @@ CREATE TABLE app.events (
 INSERT INTO app.events VALUES (1, 'synthetic');
 RESET ROLE;
 REVOKE CONNECT ON DATABASE q29 FROM PUBLIC;
-GRANT CONNECT ON DATABASE q29 TO q29_reader, q29_writer;
-GRANT USAGE ON SCHEMA app TO q29_reader, q29_writer;
-GRANT SELECT ON app.events TO q29_reader;
+GRANT CONNECT ON DATABASE q29 TO q29_reader, q29_writer, q29_schema_only, q29_table_without_schema;
+GRANT USAGE ON SCHEMA app TO q29_reader, q29_writer, q29_schema_only;
+GRANT SELECT ON app.events TO q29_reader, q29_table_without_schema;
 GRANT SELECT, INSERT ON app.events TO q29_writer;
 ```
 
 ## 실험 B — 허용 작업과 거부 작업의 증거
 
-관리자 세션을 종료한 뒤 각 app role로 접속해 `SELECT`를 시도합니다. 한 번에 한 역할·한 행동을 실행하고 성공/실패와 SQLSTATE를 기록합니다.
+관리자 세션을 종료한 뒤 각 app role로 접속해 `SELECT`를 시도합니다. `q29_schema_only`는 schema 접근만, `q29_table_without_schema`는 table 권한만 받았습니다. 각 명령을 한 번에 하나씩 실행하고 성공/실패와 SQLSTATE를 기록합니다. 의도한 권한 거부는 해당 `psql` 명령의 nonzero 종료 상태로 나타날 수 있으므로, 다른 명령과 `&&`로 묶지 말고 문법·접속 오류와 구분합니다.
 
 ```psql
 \q
 ```
 
 ```bash
-docker exec "$RJ_Q29_ID" psql -U q29_reader -d q29 -c 'SELECT * FROM app.events;'
-docker exec "$RJ_Q29_ID" psql -U q29_owner -d q29 -c 'SELECT 1;'
-docker exec "$RJ_Q29_ID" psql -U q29_reader -d q29 -c "INSERT INTO app.events VALUES (2, 'synthetic');"
-docker exec "$RJ_Q29_ID" psql -U q29_writer -d q29 -c "INSERT INTO app.events VALUES (2, 'synthetic');"
-docker exec "$RJ_Q29_ID" psql -U q29_writer -d q29 -c 'DELETE FROM app.events WHERE event_id = 1;'
+docker exec "$RJ_Q29_ID" psql -v VERBOSITY=verbose -U q29_reader -d q29 -c 'SELECT * FROM app.events;'
+docker exec "$RJ_Q29_ID" psql -v VERBOSITY=verbose -U q29_owner -d q29 -c 'SELECT 1;'
+docker exec "$RJ_Q29_ID" psql -v VERBOSITY=verbose -U q29_schema_only -d q29 -c 'SELECT * FROM app.events;'
+docker exec "$RJ_Q29_ID" psql -v VERBOSITY=verbose -U q29_table_without_schema -d q29 -c 'SELECT * FROM app.events;'
+docker exec "$RJ_Q29_ID" psql -v VERBOSITY=verbose -U q29_reader -d q29 -c "INSERT INTO app.events VALUES (2, 'synthetic');"
+docker exec "$RJ_Q29_ID" psql -v VERBOSITY=verbose -U q29_reader -d q29 -c "UPDATE app.events SET event_name = 'changed' WHERE event_id = 1;"
+docker exec "$RJ_Q29_ID" psql -v VERBOSITY=verbose -U q29_reader -d q29 -c 'DELETE FROM app.events WHERE event_id = 1;'
+docker exec "$RJ_Q29_ID" psql -v VERBOSITY=verbose -U q29_reader -d q29 -c 'CREATE TABLE app.denied_probe (id integer);'
+docker exec "$RJ_Q29_ID" psql -v VERBOSITY=verbose -U q29_writer -d q29 -c "INSERT INTO app.events VALUES (2, 'synthetic');"
+docker exec "$RJ_Q29_ID" psql -v VERBOSITY=verbose -U q29_writer -d q29 -c 'UPDATE app.events SET event_name = event_name WHERE event_id = 1;'
+docker exec "$RJ_Q29_ID" psql -v VERBOSITY=verbose -U q29_writer -d q29 -c 'DELETE FROM app.events WHERE event_id = 1;'
 ```
 
 거부된 명령을 실패로 숨기지 않습니다. 권한 오류는 실험 결과이며, 접속·테스트 셋업 오류와 분리합니다. role membership, schema 권한, table 권한, database connect 권한의 차이를 [[postgresql-map|PostgreSQL 학습 지도]]와 PostgreSQL 원문에서 설명합니다.
