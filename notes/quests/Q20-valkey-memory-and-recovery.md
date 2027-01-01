@@ -136,6 +136,7 @@ docker exec "$RJ_VALKEY_Q20_AOF_ID" valkey-cli GET q20:aof
 - 메모리 부족 사건에서는 key 크기·자료구조·hot key·maxmemory 정책·evicted key의 업무 의미·replication/AOF buffer·RSS/fragmentation을 서로 나눠 조사합니다.
 - TTL 만료와 eviction, persistence 설정과 백업, primary의 재시작과 replica failover는 다른 사건입니다.
 - Sentinel/Cluster, replica lag, acknowledged write 손실, backup 외부 보관·복구 목표는 이 단일 로컬 실험 범위 밖입니다.
+- Sentinel quorum·자동 승격과 비동기 복제의 손실 한계는 [[Q23-valkey-sentinel-failover|Q23 Valkey Sentinel failover]]에서, JVM과 데이터 계층을 함께 보는 단계형 운영 훈련은 [[Q24-incident-recovery-game-day|Q24 복합 장애 game day]]에서 이어서 다룹니다.
 - 실험 후 각 변수의 실제 ID 출력과 대조하고, 확인한 ID만 아래 loop로 제거합니다. 같은 shell session에서 변수가 유지되는 동안 실행합니다. ID가 비었거나 확인되지 않으면 cleanup 명령을 실행하지 않습니다.
 
 ```bash

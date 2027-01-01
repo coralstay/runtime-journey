@@ -171,8 +171,8 @@
             <div class="path-topline"><span class="path-icon" aria-hidden="true">J</span><span class="status status-mixed">기초 후 선택</span></div>
             <h3>Java와 JVM</h3>
             <p>소스 코드에서 bytecode, 클래스 로딩, JIT·GC, 예외와 동시성까지 이어 봅니다.</p>
-            <p class="route-chips"><a href="#q02">Q02</a><a href="#q06">Q06</a><a href="#q07">Q07</a><a href="#q09">Q09</a><a href="#q10">Q10</a><a href="#q11">Q11</a><a href="#q12">Q12</a><a href="#q13">Q13</a><a href="#q16">Q16</a><a href="#q17">Q17</a></p>
-            <p class="path-footnote">Q06–Q13은 첫 실험과 미완성 계획이 함께 있습니다. Q16·Q17은 JDK 25의 메모리·동시성 진단을 더하는 선택 실험입니다.</p>
+            <p class="route-chips"><a href="#q02">Q02</a><a href="#q06">Q06</a><a href="#q07">Q07</a><a href="#q09">Q09</a><a href="#q10">Q10</a><a href="#q11">Q11</a><a href="#q12">Q12</a><a href="#q13">Q13</a><a href="#q16">Q16</a><a href="#q17">Q17</a><a href="#q24">Q24</a></p>
+            <p class="path-footnote">Q06–Q13은 첫 실험과 미완성 계획이 함께 있습니다. Q16·Q17은 JVM 진단, Q24는 DB 계층과 함께 하는 복합 장애 훈련 설계입니다.</p>
           </article>
 
           <article class="path-card">
@@ -203,8 +203,8 @@
             <div class="path-topline"><span class="path-icon" aria-hidden="true">DB</span><span class="status status-optional">선택 실험</span></div>
             <h3>데이터 시스템</h3>
             <p>관계형 모델링·정규화와 PostgreSQL의 MVCC·락, Valkey 자료구조·메모리·영속성을 별도 서버 실험으로 다룹니다.</p>
-            <p class="route-chips"><a href="#q14">Q14 PostgreSQL</a><a href="#q19">Q19 운영</a><a href="#q15">Q15 Valkey</a><a href="#q20">Q20 운영</a></p>
-            <p class="path-footnote">시작 카드 뒤에 질의 계획·복구 진단으로 확장합니다. Docker 네트워크 비활성화·일회용 컨테이너 절차를 따르세요.</p>
+            <p class="route-chips"><a href="#q14">Q14 PostgreSQL</a><a href="#q19">Q19 운영</a><a href="#q21">Q21 PITR</a><a href="#q22">Q22 PG failover</a><a href="#q15">Q15 Valkey</a><a href="#q20">Q20 운영</a><a href="#q23">Q23 Sentinel</a><a href="#q24">Q24 game day</a></p>
+            <p class="path-footnote">시작 카드 뒤에 질의 계획·PITR·failover·훈련 설계로 확장합니다. Docker 내부 network와 새 일회용 컨테이너 절차를 따르세요.</p>
           </article>
         </div>
         <div class="future-track">
@@ -241,6 +241,10 @@
           <a class="catalog-row" id="q18" href="https://github.com/coralstay/runtime-journey/blob/main/notes/quests/Q18-cpp-memory-and-sanitizers.md"><span class="catalog-id">Q18</span><span class="catalog-title">C++ 객체 수명과 sanitizer</span><span class="status status-optional">선택 심화</span><span class="catalog-arrow" aria-hidden="true">↗</span></a>
           <a class="catalog-row" id="q19" href="https://github.com/coralstay/runtime-journey/blob/main/notes/quests/Q19-postgresql-query-plans-and-operations.md"><span class="catalog-id">Q19</span><span class="catalog-title">PostgreSQL 질의 계획과 운영</span><span class="status status-optional">선택 심화</span><span class="catalog-arrow" aria-hidden="true">↗</span></a>
           <a class="catalog-row" id="q20" href="https://github.com/coralstay/runtime-journey/blob/main/notes/quests/Q20-valkey-memory-and-recovery.md"><span class="catalog-id">Q20</span><span class="catalog-title">Valkey 메모리 압력과 복구</span><span class="status status-optional">선택 심화</span><span class="catalog-arrow" aria-hidden="true">↗</span></a>
+          <a class="catalog-row" id="q21" href="https://github.com/coralstay/runtime-journey/blob/main/notes/quests/Q21-postgresql-pitr.md"><span class="catalog-id">Q21</span><span class="catalog-title">PostgreSQL WAL 아카이빙과 PITR</span><span class="status status-optional">선택 심화</span><span class="catalog-arrow" aria-hidden="true">↗</span></a>
+          <a class="catalog-row" id="q22" href="https://github.com/coralstay/runtime-journey/blob/main/notes/quests/Q22-postgresql-streaming-replication-failover.md"><span class="catalog-id">Q22</span><span class="catalog-title">PostgreSQL streaming replication과 failover</span><span class="status status-optional">선택 심화</span><span class="catalog-arrow" aria-hidden="true">↗</span></a>
+          <a class="catalog-row" id="q23" href="https://github.com/coralstay/runtime-journey/blob/main/notes/quests/Q23-valkey-sentinel-failover.md"><span class="catalog-id">Q23</span><span class="catalog-title">Valkey Sentinel failover</span><span class="status status-optional">선택 심화</span><span class="catalog-arrow" aria-hidden="true">↗</span></a>
+          <a class="catalog-row" id="q24" href="https://github.com/coralstay/runtime-journey/blob/main/notes/quests/Q24-incident-recovery-game-day.md"><span class="catalog-id">Q24</span><span class="catalog-title">복합 장애 대응과 복구 game day</span><span class="status status-optional">선택 심화·훈련 설계</span><span class="catalog-arrow" aria-hidden="true">↗</span></a>
         </div>
       </section>
 

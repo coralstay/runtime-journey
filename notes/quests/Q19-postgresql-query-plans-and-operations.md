@@ -157,6 +157,8 @@ docker exec "$RJ_POSTGRESQL" pg_restore -U postgres -d journey_restore /tmp/rj-q
 4. 격리 환경에서 한 변수만 바꾸어 재현하고, 안전한 rollback·retry·관측 기준을 기록합니다.
 5. backup restore drill은 별도의 복구 목표·복사본·시간 측정과 함께 설계합니다. SQL 결과 한 번으로 복구 가능성을 선언하지 않습니다.
 
+WAL archive 기반 PITR은 [[Q21-postgresql-pitr|Q21 PostgreSQL PITR]], streaming replication·수동 promote는 [[Q22-postgresql-streaming-replication-failover|Q22 PostgreSQL failover]]에서 각각 분리해 실험합니다.
+
 ## 완료 조건
 
 - [ ] plan estimate와 실제 관찰을 구분하고 index 선택을 설명함
