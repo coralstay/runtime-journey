@@ -1,6 +1,6 @@
 ---
 type: hypothesis
-quest: ""            # 예: "[[Q03 평가 순서]]"
+quest: ""            # 예: "[[Q03-evaluation-order|Q03 평가 순서]]"
 verdict: open        # open → 맞음 | 틀림 | 부분   (테스트를 돌린 뒤에 바꾼다)
 created: {{date}}
 tags: []

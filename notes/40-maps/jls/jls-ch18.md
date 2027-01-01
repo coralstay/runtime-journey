@@ -8,7 +8,7 @@ tags: [map, jls]
 ---
 # JLS 18장 · Type Inference
 
-> [[JLS-map]] · [원문](https://docs.oracle.com/javase/specs/jls/se25/html/jls-18.html) · 실습 `labs/jvm` · 도구 [[tool-jvm]] (`javac`, `jshell`)
+> [[jls-map|JLS-map]] · [원문](https://docs.oracle.com/javase/specs/jls/se25/html/jls-18.html) · 실습 `labs/jvm` · 도구 [[tool-jvm]] (`javac`, `jshell`)
 
 ## 절 (체크 = 내가 쓴 코넬 노트가 있음)
 - [ ] §18.1 Concepts and Notation

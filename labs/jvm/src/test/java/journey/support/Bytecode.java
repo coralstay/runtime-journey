@@ -14,7 +14,7 @@ import java.util.List;
  * JDK 24부터 정식 API인 java.lang.classfile 을 쓴다.
  *
  * <pre>{@code
- * List<Opcode> ops = Bytecode.opcodesOf(Add.class, "add");   // [ILOAD_0, ILOAD_1, IADD, IRETURN]
+ * List<Opcode> ops = Bytecode.opcodesOf(MyClass.class, "methodName");
  * }</pre>
  */
 public final class Bytecode {

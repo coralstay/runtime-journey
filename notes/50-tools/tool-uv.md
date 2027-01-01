@@ -4,7 +4,7 @@ tags: [tool, build, python]
 ---
 # uv (Python 프로젝트와 패키지 관리)
 
-> [[Home]] · 설명서: https://docs.astral.sh/uv/ · 퀘스트 [[Q01 빌드 도구 Make Gradle uv]], [[Q13 패키징과 배포]]
+> [[00-START-HERE|Home]] · 설명서: https://docs.astral.sh/uv/ · 퀘스트 [[Q01-build-tools-make-gradle-uv|Q01 빌드 도구 Make Gradle uv]], [[Q13-packaging-and-deployment|Q13 패키징과 배포]]
 > 이 저장소는 루트 `pyproject.toml` 하나로 `labs/cpython`, `labs/llvm`, `labs/build` 테스트를 함께 관리합니다. Python 버전은 `.python-version`(3.14)입니다.
 
 ## 핵심 개념

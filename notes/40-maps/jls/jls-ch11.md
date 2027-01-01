@@ -8,7 +8,7 @@ tags: [map, jls]
 ---
 # JLS 11장 · Exceptions
 
-> [[JLS-map]] · [원문](https://docs.oracle.com/javase/specs/jls/se25/html/jls-11.html) · 실습 `labs/jvm` · 도구 [[tool-jvm]] (`javac`, `jshell`)
+> [[jls-map|JLS-map]] · [원문](https://docs.oracle.com/javase/specs/jls/se25/html/jls-11.html) · 실습 `labs/jvm` · 도구 [[tool-jvm]] (`javac`, `jshell`)
 
 ## 절 (체크 = 내가 쓴 코넬 노트가 있음)
 - [ ] §11.1 The Kinds and Causes of Exceptions

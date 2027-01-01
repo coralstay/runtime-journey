@@ -4,7 +4,7 @@ tags: [tool, build, jvm]
 ---
 # Gradle
 
-> [[Home]] · 설명서: https://docs.gradle.org/current/userguide/userguide.html · 퀘스트 [[Q01 빌드 도구 Make Gradle uv]], [[Q05 Gradle 깊게]]
+> [[00-START-HERE|Home]] · 설명서: https://docs.gradle.org/current/userguide/userguide.html · 퀘스트 [[Q01-build-tools-make-gradle-uv|Q01 빌드 도구 Make Gradle uv]], [[Q05-gradle-in-depth|Q05 Gradle 깊게]]
 > 이 저장소는 루트 `settings.gradle.kts`가 `labs/jvm`을 `:jvm` 프로젝트로 포함합니다. 항상 wrapper(`./gradlew`)를 씁니다.
 
 ## 핵심 개념

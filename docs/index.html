@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="예측하고 직접 실험하며 JVM, CPython, Clang/LLVM과 데이터 시스템의 실행 모델을 배우는 Runtime Journey 온보딩">
+    <meta name="theme-color" content="#101c2d">
+    <title>Runtime Journey — 실험으로 익히는 실행 모델</title>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Runtime Journey 처음으로">
+        <span class="brand-mark" aria-hidden="true">RJ</span>
+        <span>Runtime Journey</span>
+      </a>
+      <nav aria-label="주요 메뉴">
+        <a href="#method">학습 방법</a>
+        <a href="#paths">학습 경로</a>
+        <a href="#catalog">실험 카드</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">A hands-on computer science learning journey</p>
+          <h1 id="page-title">실행 모델을<br><span>직접 실험해 보세요.</span></h1>
+          <p class="hero-lede">먼저 예측하고, 코드를 직접 입력하고, 실행 결과와 표준 문서를 대조합니다. 정답을 외우는 대신 내 mental model이 어디까지 맞는지 작은 실험으로 확인하는 학습 저장소입니다.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="https://github.com/coralstay/runtime-journey/blob/main/notes/00-START-HERE.md">처음 시작 안내 보기 <span aria-hidden="true">→</span></a>
+            <a class="button button-quiet" href="#paths">관심 경로 고르기</a>
+          </div>
+          <p class="hero-note">기본 진행 순서: <strong>Q00 → Q01 → Q02 → Q03</strong></p>
+        </div>
+        <aside class="hero-aside" aria-label="학습 범위 요약">
+          <p class="aside-label">살펴보는 실행 경로</p>
+          <ul class="stack-list">
+            <li><span class="stack-dot dot-java"></span><span><strong>Java / JVM</strong><small>bytecode, JIT, GC, 동시성</small></span></li>
+            <li><span class="stack-dot dot-python"></span><span><strong>Python / CPython</strong><small>bytecode, import, 객체 수명</small></span></li>
+            <li><span class="stack-dot dot-c"></span><span><strong>C / Clang·LLVM</strong><small>컴파일, IR, 정의되지 않은 동작</small></span></li>
+            <li><span class="stack-dot dot-data"></span><span><strong>PostgreSQL / Valkey</strong><small>모델링, 동시성, 메모리</small></span></li>
+          </ul>
+          <p class="scope-note"><strong>구분:</strong> LLVM은 언어 런타임이 아니라 컴파일러 도구 모음입니다. LLVM IR은 컴파일 중간 표현입니다.</p>
+        </aside>
+      </section>
+
+      <section class="section method-section" id="method" aria-labelledby="method-title">
+        <div class="section-heading">
+          <p class="eyebrow">The learning loop</p>
+          <h2 id="method-title">한 번에 하나씩, 예측에서 모델 수정까지</h2>
+          <p>각 질문을 읽고 아직 모르는 점도 자기 말로 적습니다. 결과를 먼저 보지 않고 다음 순서로 진행하세요.</p>
+        </div>
+        <ol class="loop-list">
+          <li><span class="step-number">01</span><div><h3>모델과 예측</h3><p>질문 하나를 골라 지금의 설명과 예측, 근거를 기록합니다.</p></div></li>
+          <li><span class="step-number">02</span><div><h3>직접 입력</h3><p>카드의 코드를 학습자가 직접 따라 치고, <code>___</code>에는 자기 예측을 넣습니다.</p></div></li>
+          <li><span class="step-number">03</span><div><h3>실행과 오류 구분</h3><p>컴파일·테스트 수집·환경 오류를 값 비교 실패와 구별합니다.</p></div></li>
+          <li><span class="step-number">04</span><div><h3>원문 대조와 수정</h3><p>예측과 관찰이 다르면 관련 표준·공식 문서를 읽고 모델을 고친 뒤 변형 실험을 합니다.</p></div></li>
+        </ol>
+        <div class="callout">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <p><strong>AI 튜터는 답을 대신 채우지 않습니다.</strong> 학습자의 예측을 먼저 묻고, 실행 오류를 분리하고, 틀린 모델을 원문과 대조하도록 돕습니다. 빈칸·가설 노트·학습 기록은 직접 작성하세요.</p>
+        </div>
+      </section>
+
+      <section class="section paths-section" id="paths" aria-labelledby="paths-title">
+        <div class="section-heading">
+          <p class="eyebrow">Choose your route</p>
+          <h2 id="paths-title">공통 기초 뒤에 관심 주제로 분기</h2>
+          <p>처음에는 공통 기초를 따라가고, 그다음 관심 있는 경로를 선택하세요. 카드의 상태 표시는 전체 교안 완성도와 구분되어 있습니다.</p>
+        </div>
+        <div class="path-grid">
+          <article class="path-card path-core">
+            <div class="path-topline"><span class="path-icon" aria-hidden="true">↗</span><span class="status status-ready">진행 가능</span></div>
+            <h3>공통 기초</h3>
+            <p>환경·빌드 도구에서 시작해 같은 계산을 서로 다른 실행 경로로 비교합니다.</p>
+            <ol class="route-list">
+              <li><a href="https://github.com/coralstay/runtime-journey/blob/main/notes/quests/Q00-start-here.md">Q00 준비와 첫 실험</a></li>
+              <li><a href="https://github.com/coralstay/runtime-journey/blob/main/notes/quests/Q01-build-tools-make-gradle-uv.md">Q01 Make · Gradle · uv</a></li>
+              <li><a href="https://github.com/coralstay/runtime-journey/blob/main/notes/quests/Q02-same-addition-three-execution-paths.md">Q02 같은 연산, 세 실행 경로</a></li>
+              <li><a href="https://github.com/coralstay/runtime-journey/blob/main/notes/quests/Q03-evaluation-order.md">Q03 평가 순서</a></li>
+            </ol>
+          </article>
+
+          <article class="path-card">
+            <div class="path-topline"><span class="path-icon" aria-hidden="true">J</span><span class="status status-mixed">기초 후 선택</span></div>
+            <h3>Java와 JVM</h3>
+            <p>소스 코드에서 bytecode, 클래스 로딩, JIT·GC, 예외와 동시성까지 이어 봅니다.</p>
+            <p class="route-chips"><a href="#q02">Q02</a><a href="#q06">Q06</a><a href="#q07">Q07</a><a href="#q09">Q09</a><a href="#q10">Q10</a><a href="#q11">Q11</a><a href="#q12">Q12</a><a href="#q13">Q13</a></p>
+            <p class="path-footnote">Q06–Q13은 첫 실험 구간만 있고 전체 교안은 계획 상태입니다.</p>
+          </article>
+
+          <article class="path-card">
+            <div class="path-topline"><span class="path-icon" aria-hidden="true">Py</span><span class="status status-mixed">기초 후 선택</span></div>
+            <h3>Python과 CPython</h3>
+            <p>언어 의미와 CPython 구현 관찰을 구분하며 bytecode, import, 메모리와 예외를 살펴봅니다.</p>
+            <p class="route-chips"><a href="#q02">Q02</a><a href="#q03">Q03</a><a href="#q06">Q06</a><a href="#q07">Q07</a><a href="#q09">Q09</a><a href="#q10">Q10</a><a href="#q11">Q11</a><a href="#q12">Q12</a><a href="#q13">Q13</a></p>
+            <p class="path-footnote">CPython의 관찰 결과를 Python 언어 전체의 보장으로 일반화하지 않습니다.</p>
+          </article>
+
+          <article class="path-card">
+            <div class="path-topline"><span class="path-icon" aria-hidden="true">C</span><span class="status status-mixed">기초 후 선택</span></div>
+            <h3>C와 Clang·LLVM</h3>
+            <p>C 프로그램의 컴파일 경로와 IR을 살펴봅니다. C 언어 규칙, 컴파일러 동작, LLVM 도구의 역할을 따로 구분합니다.</p>
+            <p class="route-chips"><a href="#q02">Q02</a><a href="#q03">Q03</a><a href="#q04">Q04</a><a href="#q06">Q06</a><a href="#q07">Q07</a><a href="#q08">Q08</a><a href="#q09">Q09</a><a href="#q10">Q10</a><a href="#q11">Q11</a><a href="#q12">Q12</a><a href="#q13">Q13</a></p>
+            <p class="path-footnote">미정의 동작은 예측 가능한 정답을 만드는 도구가 아니라 피해야 할 언어 규칙 위반입니다.</p>
+          </article>
+
+          <article class="path-card">
+            <div class="path-topline"><span class="path-icon" aria-hidden="true">⌘</span><span class="status status-mixed">부분 작성</span></div>
+            <h3>빌드와 배포 도구</h3>
+            <p>의존성, task graph, CMake 빌드와 패키징을 프로젝트 실행 경로와 연결합니다.</p>
+            <p class="route-chips"><a href="#q01">Q01</a><a href="#q05">Q05</a><a href="#q08">Q08</a><a href="#q13">Q13</a></p>
+            <p class="path-footnote">Q01은 기본 실험, 나머지는 첫 구간과 추가 범위의 상태를 카드에서 확인하세요.</p>
+          </article>
+
+          <article class="path-card path-data">
+            <div class="path-topline"><span class="path-icon" aria-hidden="true">DB</span><span class="status status-optional">선택 실험</span></div>
+            <h3>데이터 시스템</h3>
+            <p>관계형 모델링·정규화와 PostgreSQL의 MVCC·락, Valkey 자료구조·메모리·영속성을 별도 서버 실험으로 다룹니다.</p>
+            <p class="route-chips"><a href="#q14">Q14 PostgreSQL</a><a href="#q15">Q15 Valkey</a></p>
+            <p class="path-footnote">Docker를 사용하며 각 카드의 네트워크 비활성화·일회용 컨테이너 절차를 따르세요.</p>
+          </article>
+        </div>
+        <div class="future-track">
+          <div><p class="eyebrow">Future track · not yet authored</p><h3>C++ 객체 수명과 메모리 도구</h3></div>
+          <p>RAII·객체 수명·소유권을 C와 비교하고 ASan·UBSan·TSan을 관찰 도구로 배우는 경로는 아직 실험 카드로 작성되지 않았습니다. 현재 카드에 포함된 주제처럼 취급하지 않습니다.</p>
+        </div>
+      </section>
+
+      <section class="section catalog-section" id="catalog" aria-labelledby="catalog-title">
+        <div class="section-heading">
+          <p class="eyebrow">Experiment catalog</p>
+          <h2 id="catalog-title">카드 목록과 현재 상태</h2>
+          <p>“첫 실험”은 작은 따라 하기 구간이 있다는 뜻이지 주제 전체를 배웠거나 검증했다는 뜻이 아닙니다.</p>
+        </div>
+        <div class="catalog-list">
+          <a class="catalog-row" id="q00" href="https://github.com/coralstay/runtime-journey/blob/main/notes/quests/Q00-start-here.md"><span class="catalog-id">Q00</span><span class="catalog-title">준비와 첫 실험</span><span class="status status-ready">진행 가능</span><span class="catalog-arrow" aria-hidden="true">↗</span></a>
+          <a class="catalog-row" id="q01" href="https://github.com/coralstay/runtime-journey/blob/main/notes/quests/Q01-build-tools-make-gradle-uv.md"><span class="catalog-id">Q01</span><span class="catalog-title">빌드 도구: Make · Gradle · uv</span><span class="status status-ready">진행 가능</span><span class="catalog-arrow" aria-hidden="true">↗</span></a>
+          <a class="catalog-row" id="q02" href="https://github.com/coralstay/runtime-journey/blob/main/notes/quests/Q02-same-addition-three-execution-paths.md"><span class="catalog-id">Q02</span><span class="catalog-title">같은 덧셈, 세 실행 경로</span><span class="status status-ready">진행 가능</span><span class="catalog-arrow" aria-hidden="true">↗</span></a>
+          <a class="catalog-row" id="q03" href="https://github.com/coralstay/runtime-journey/blob/main/notes/quests/Q03-evaluation-order.md"><span class="catalog-id">Q03</span><span class="catalog-title">평가 순서</span><span class="status status-ready">진행 가능</span><span class="catalog-arrow" aria-hidden="true">↗</span></a>
+          <a class="catalog-row" id="q04" href="https://github.com/coralstay/runtime-journey/blob/main/notes/quests/Q04-integer-overflow.md"><span class="catalog-id">Q04</span><span class="catalog-title">정수 오버플로</span><span class="status status-mixed">첫 실험 · 전체 계획</span><span class="catalog-arrow" aria-hidden="true">↗</span></a>
+          <a class="catalog-row" id="q05" href="https://github.com/coralstay/runtime-journey/blob/main/notes/quests/Q05-gradle-in-depth.md"><span class="catalog-id">Q05</span><span class="catalog-title">Gradle 심화</span><span class="status status-mixed">첫 실험 · 전체 계획</span><span class="catalog-arrow" aria-hidden="true">↗</span></a>
+          <a class="catalog-row" id="q06" href="https://github.com/coralstay/runtime-journey/blob/main/notes/quests/Q06-cost-of-one-function-call.md"><span class="catalog-id">Q06</span><span class="catalog-title">함수 호출 한 번의 비용</span><span class="status status-mixed">첫 실험 · 전체 계획</span><span class="catalog-arrow" aria-hidden="true">↗</span></a>
+          <a class="catalog-row" id="q07" href="https://github.com/coralstay/runtime-journey/blob/main/notes/quests/Q07-class-loading-and-import.md"><span class="catalog-id">Q07</span><span class="catalog-title">클래스 로딩과 import</span><span class="status status-mixed">첫 실험 · 전체 계획</span><span class="catalog-arrow" aria-hidden="true">↗</span></a>
+          <a class="catalog-row" id="q08" href="https://github.com/coralstay/runtime-journey/blob/main/notes/quests/Q08-build-c-with-cmake.md"><span class="catalog-id">Q08</span><span class="catalog-title">CMake로 C 빌드하기</span><span class="status status-mixed">첫 실험 · 전체 계획</span><span class="catalog-arrow" aria-hidden="true">↗</span></a>
+          <a class="catalog-row" id="q09" href="https://github.com/coralstay/runtime-journey/blob/main/notes/quests/Q09-observing-jit.md"><span class="catalog-id">Q09</span><span class="catalog-title">JIT 관찰</span><span class="status status-mixed">첫 실험 · 전체 계획</span><span class="catalog-arrow" aria-hidden="true">↗</span></a>
+          <a class="catalog-row" id="q10" href="https://github.com/coralstay/runtime-journey/blob/main/notes/quests/Q10-gc-and-memory.md"><span class="catalog-id">Q10</span><span class="catalog-title">GC와 메모리</span><span class="status status-mixed">첫 실험 · 전체 계획</span><span class="catalog-arrow" aria-hidden="true">↗</span></a>
+          <a class="catalog-row" id="q11" href="https://github.com/coralstay/runtime-journey/blob/main/notes/quests/Q11-how-exceptions-are-implemented.md"><span class="catalog-id">Q11</span><span class="catalog-title">예외는 어떻게 구현되나</span><span class="status status-mixed">첫 실험 · 전체 계획</span><span class="catalog-arrow" aria-hidden="true">↗</span></a>
+          <a class="catalog-row" id="q12" href="https://github.com/coralstay/runtime-journey/blob/main/notes/quests/Q12-concurrency-and-memory-model.md"><span class="catalog-id">Q12</span><span class="catalog-title">동시성과 메모리 모델</span><span class="status status-mixed">첫 실험 · 전체 계획</span><span class="catalog-arrow" aria-hidden="true">↗</span></a>
+          <a class="catalog-row" id="q13" href="https://github.com/coralstay/runtime-journey/blob/main/notes/quests/Q13-packaging-and-deployment.md"><span class="catalog-id">Q13</span><span class="catalog-title">패키징과 배포</span><span class="status status-mixed">첫 실험 · 전체 계획</span><span class="catalog-arrow" aria-hidden="true">↗</span></a>
+          <a class="catalog-row" id="q14" href="https://github.com/coralstay/runtime-journey/blob/main/notes/quests/Q14-postgresql-modeling-and-concurrency.md"><span class="catalog-id">Q14</span><span class="catalog-title">PostgreSQL 모델링과 동시성</span><span class="status status-optional">선택 실험</span><span class="catalog-arrow" aria-hidden="true">↗</span></a>
+          <a class="catalog-row" id="q15" href="https://github.com/coralstay/runtime-journey/blob/main/notes/quests/Q15-valkey-data-structures-and-memory.md"><span class="catalog-id">Q15</span><span class="catalog-title">Valkey 자료구조와 메모리</span><span class="status status-optional">선택 실험</span><span class="catalog-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="section start-section" aria-labelledby="start-title">
+        <div>
+          <p class="eyebrow">Ready when you are</p>
+          <h2 id="start-title">가장 작은 첫걸음은 Q00입니다.</h2>
+          <p>설치·실행 순서, 첫 질문을 하나씩 진행하는 법, 테스트 오류를 구분하는 방법은 시작 안내에 있습니다. Vim 키로 편집하고 싶다면 IdeaVim 치트시트를 옆에 열어 둘 수 있습니다.</p>
+        </div>
+        <div class="start-actions">
+          <a class="button button-primary" href="https://github.com/coralstay/runtime-journey/blob/main/notes/00-START-HERE.md">시작 안내 열기 <span aria-hidden="true">→</span></a>
+          <a class="text-link" href="https://github.com/coralstay/runtime-journey/blob/main/notes/50-tools/tool-ideavim.md">IdeaVim 안내 보기</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Runtime Journey · Java SE 25 · Python 3.14 · LLVM 23 · PostgreSQL 19 · Valkey 8</p>
+      <p class="privacy-note">공개 저장소로 전환하면 추후 커밋한 모든 추적 파일과 Git 이력도 공개됩니다. 개인 학습 기록이나 비밀정보는 공개될 저장소에 커밋하지 마세요.</p>
+      <a href="https://github.com/coralstay/runtime-journey">GitHub 저장소</a>
+    </footer>
+  </body>
+</html>

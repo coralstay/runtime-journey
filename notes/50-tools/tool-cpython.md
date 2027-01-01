@@ -4,7 +4,7 @@ tags: [tool, runtime, python]
 ---
 # CPython 명령 모음 (3.14)
 
-> [[Home]] · 명령행 옵션: https://docs.python.org/3.14/using/cmdline.html · 지도 [[PyRef-map]], [[cpython-map]]
+> [[00-START-HERE|Home]] · 명령행 옵션: https://docs.python.org/3.14/using/cmdline.html · 지도 [[pyref-map|PyRef-map]], [[cpython-map]]
 > 이 저장소에서는 `uv run python …`으로 실행하면 `.venv`의 3.14가 쓰입니다.
 
 ## 컴파일 단계 보기

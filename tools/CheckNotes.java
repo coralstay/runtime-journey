@@ -21,10 +21,10 @@ import java.util.stream.Stream;
  *   <li>링크 없음, 고아 노트: zettel에서 나가는 링크가 없거나, 그 zettel을 링크하는 노트가 없음
  *   <li>요약 없음: 코넬 노트의 ## Summary 가 비어 있음
  *   <li>지도 누락: JLS/JVMS/PyRef 코넬 노트인데 장 지도에서 그 절이 체크·링크되지 않음
- *   <li>가설 노트: quest 링크가 없음, verdict 값이 틀림, 판정을 내렸는데 "내 모델"이 비어 있음,
+ *   <li>가설 노트: experiment-card 링크가 없음, verdict 값이 틀림, 판정을 내렸는데 "내 모델"이 비어 있음,
  *       틀림·부분인데 "어긋난 곳"이나 "고친 모델"이 비어 있음
  * </ul>
- * 마지막에 퀘스트 상태, 가설 판정 집계, 스펙별 진행률을 출력한다.
+ * 마지막에 실험 카드 상태, 가설 판정 집계, 스펙별 진행률을 출력한다.
  */
 public class CheckNotes {
 
@@ -102,7 +102,10 @@ public class CheckNotes {
     printProgress(notes);
 
     Map<String, Integer> counts = new TreeMap<>();
-    for (Note n : notes) counts.merge(n.type().isEmpty() ? "(type 없음)" : n.type(), 1, Integer::sum);
+    for (Note n : notes) {
+      String type = n.type().equals("quest") ? "실험 카드" : n.type();
+      counts.merge(type.isEmpty() ? "(type 없음)" : type, 1, Integer::sum);
+    }
     System.out.println();
     System.out.println("노트 " + notes.size() + "개 " + counts);
     if (errors.isEmpty()) {
@@ -121,7 +124,7 @@ public class CheckNotes {
         .sorted((a, b) -> a.name().compareTo(b.name()))
         .forEach(n -> byStatus.computeIfAbsent(n.meta().getOrDefault("status", "?"), k -> new ArrayList<>())
             .add(n.meta().getOrDefault("id", n.name())));
-    System.out.println("퀘스트");
+    System.out.println("실험 카드");
     for (String s : List.of("doing", "todo", "done", "planned")) {
       if (byStatus.containsKey(s)) System.out.printf("  %-8s %s%n", s, String.join(" ", byStatus.get(s)));
     }
@@ -132,7 +135,7 @@ public class CheckNotes {
   static void checkHypothesis(Path root, Note n, List<String> errors) {
     String where = rel(root, n);
     if (!n.meta().getOrDefault("quest", "").contains("[[")) {
-      errors.add("퀘스트 없음 " + where + " (frontmatter quest: \"[[Q03 평가 순서]]\" 처럼 링크)");
+      errors.add("실험 카드 링크 없음 " + where + " (frontmatter quest: \"[[Q03-evaluation-order|Q03 평가 순서]]\" 처럼 링크)");
     }
     String verdict = n.meta().getOrDefault("verdict", "");
     if (!VERDICTS.contains(verdict)) {

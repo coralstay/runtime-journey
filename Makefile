@@ -4,7 +4,7 @@
 #   make            → 사용할 수 있는 명령 목록 (help)
 #   make doctor     → 필요한 도구가 다 있는지 확인
 #   make check      → 전부 확인 (JVM · Python · LLVM 테스트 + 노트 + AI 규칙)
-#   make q Q=03     → 퀘스트 하나만. 빨간 테스트 = 내 예측(가설)이 틀린 곳
+#   make q Q=03     → 실험 카드 하나. 실행 오류와 테스트 미수집을 먼저 구분한 뒤 값을 판정
 #
 # 읽는 법
 #   대상(target): 전제(prerequisite)
@@ -20,7 +20,7 @@ OPT      := $(LLVM_BIN)/opt
 O        ?= -O0
 GRADLE   := ./gradlew --console=plain -q
 PYTEST   := uv run pytest
-# pytest 는 모은 테스트가 0개면 종료 코드 5 를 낸다. 아직 타이핑 전인 퀘스트는 실패로 치지 않는다.
+# pytest 는 모은 테스트가 0개면 종료 코드 5 를 낸다. 빈 테스트 묶음을 허용하지만, 성공했다고 실험 검증이 된 것은 아니다.
 NO_TESTS_OK := || [ $$? -eq 5 ]
 
 .DEFAULT_GOAL := help
@@ -67,9 +67,9 @@ test-build: ## 빌드 도구 실습 테스트만
 	$(PYTEST) labs/build/tests $(NO_TESTS_OK)
 
 .PHONY: q
-q: ## 퀘스트 하나의 테스트만 세 런타임에서 돌린다 (예: make q Q=03)
+q: ## 실험 카드 하나의 테스트를 JVM·Python·C/LLVM 경로에서 돌린다 (예: make q Q=03)
 	@test -n "$(Q)" || (echo "Q=번호 를 주세요. 예: make q Q=03"; exit 2)
-	@# JVM 이 빨개도 Python · LLVM 까지 돌려서, 틀린 예측을 한 번에 모두 본다.
+	@# 한 경로가 실패해도 다른 경로를 실행한다. 오류 종류와 수집된 테스트 수를 확인한다.
 	@status=0; \
 	  $(GRADLE) :jvm:test --tests 'journey.q$(Q).*' || status=1; \
 	  LLVM_BIN=$(LLVM_BIN) $(PYTEST) -k 'q$(Q)' $(NO_TESTS_OK) || status=1; \

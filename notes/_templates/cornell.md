@@ -4,7 +4,7 @@ spec: JLS            # JLS | JVMS | PyRef | CPython | C | LangRef | Build
 section: ""          # 예: "15.7"  (JLS·JVMS·PyRef 는 장 지도 체크와 연결된다)
 title: ""
 url: 
-quest: ""            # 예: "[[Q03 평가 순서]]"
+quest: ""            # 예: "[[Q03-evaluation-order|Q03 평가 순서]]"
 hypothesis: ""       # 이 절을 읽게 만든 가설 노트. 예: "[[Q03 가설]]"
 lab: 
 status: seed         # seed → growing → evergreen

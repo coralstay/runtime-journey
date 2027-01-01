@@ -4,7 +4,7 @@ tags: [tool, runtime, jvm]
 ---
 # JVM 명령 모음 (JDK 25)
 
-> [[Home]] · JDK 도구 설명서: https://docs.oracle.com/en/java/javase/25/docs/specs/man/index.html · 지도 [[JLS-map]], [[JVMS-map]]
+> [[00-START-HERE|Home]] · JDK 도구 설명서: https://docs.oracle.com/en/java/javase/25/docs/specs/man/index.html · 지도 [[jls-map|JLS-map]], [[jvms-map|JVMS-map]]
 
 ## 컴파일과 바이트코드
 | 명령 | 무엇을 보나 | 퀘스트 |
@@ -24,10 +24,12 @@ tags: [tool, runtime, jvm]
 | `-Xlog:gc` / `-Xlog:gc*` | GC 요약 / 자세히 | Q10 |
 | `-XX:+PrintCompilation` | JIT가 컴파일한 메서드 | Q09 |
 | `-XX:+UnlockDiagnosticVMOptions -XX:+PrintInlining` | 인라인 결정 | Q09 |
-| `-Xint` / `-XX:TieredStopAtLevel=1` | 인터프리터만 / C1까지만 (JIT 비교) | Q09 |
+| `-Xint` / `-XX:TieredStopAtLevel=1` | 인터프리터만 / HotSpot C1 컴파일 계층까지만 (JIT 비교) | Q09 |
 | `-XX:+PrintFlagsFinal -version` | 모든 VM 플래그의 실제 값 | Q09, Q10 |
 | `-XshowSettings:all -version` | 설정, 시스템 속성, 로케일 | Q00 |
 | `-XX:StartFlightRecording=duration=30s,filename=rec.jfr` | JFR 기록 시작 | Q10 |
+
+HotSpot의 `C1`과 `C2`는 JIT 컴파일러 계층 이름입니다. 여기서 `C`는 C 언어 실험 항목을 가리키지 않습니다.
 
 ## 실행 중인 JVM 보기
 | 명령 | 무엇을 보나 | 퀘스트 |

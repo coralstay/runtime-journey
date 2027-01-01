@@ -1,7 +1,7 @@
 ---
 type: inbox
 created: {{date}} {{time}}
-quest: ""            # 예: "[[Q03 평가 순서]]"
+quest: ""            # 예: "[[Q03-evaluation-order|Q03 평가 순서]]"
 ---
 # {{title}}
 

@@ -8,7 +8,7 @@ tags: [map, jvms]
 ---
 # JVMS 3장 · Compiling for the Java Virtual Machine
 
-> [[JVMS-map]] · [원문](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-3.html) · 실습 `labs/jvm` · 도구 [[tool-jvm]] (`javap -c -v -p`, `-Xlog:class+load`)
+> [[jvms-map|JVMS-map]] · [원문](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-3.html) · 실습 `labs/jvm` · 도구 [[tool-jvm]] (`javap -c -v -p`, `-Xlog:class+load`)
 
 ## 절 (체크 = 내가 쓴 코넬 노트가 있음)
 - [ ] §3.1 Format of Examples
@@ -29,7 +29,7 @@ tags: [map, jvms]
 - [ ] §3.16 Modules
 
 ## 관련 퀘스트
-- [[Q11 예외는 어떻게 구현되나]]
+- [[Q11-how-exceptions-are-implemented|Q11 예외는 어떻게 구현되나]]
 
 ## 내 질문
 <!-- 이 장을 읽으며 생긴 질문을 적는다 -->

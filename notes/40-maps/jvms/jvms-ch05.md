@@ -8,7 +8,7 @@ tags: [map, jvms]
 ---
 # JVMS 5장 · Loading, Linking, and Initializing
 
-> [[JVMS-map]] · [원문](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-5.html) · 실습 `labs/jvm` · 도구 [[tool-jvm]] (`javap -c -v -p`, `-Xlog:class+load`)
+> [[jvms-map|JVMS-map]] · [원문](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-5.html) · 실습 `labs/jvm` · 도구 [[tool-jvm]] (`javap -c -v -p`, `-Xlog:class+load`)
 
 ## 절 (체크 = 내가 쓴 코넬 노트가 있음)
 - [ ] §5.1 The Run-Time Constant Pool
@@ -20,7 +20,7 @@ tags: [map, jvms]
 - [ ] §5.7 Java Virtual Machine Termination
 
 ## 관련 퀘스트
-- [[Q07 클래스 로딩과 import]]
+- [[Q07-class-loading-and-import|Q07 클래스 로딩과 import]]
 
 ## 내 질문
 <!-- 이 장을 읽으며 생긴 질문을 적는다 -->

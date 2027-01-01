@@ -8,7 +8,7 @@ tags: [map, jls]
 ---
 # JLS 17장 · Threads and Locks
 
-> [[JLS-map]] · [원문](https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html) · 실습 `labs/jvm` · 도구 [[tool-jvm]] (`javac`, `jshell`)
+> [[jls-map|JLS-map]] · [원문](https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html) · 실습 `labs/jvm` · 도구 [[tool-jvm]] (`javac`, `jshell`)
 
 ## 절 (체크 = 내가 쓴 코넬 노트가 있음)
 - [ ] §17.1 Synchronization
@@ -20,7 +20,7 @@ tags: [map, jls]
 - [ ] §17.7 Non-Atomic Treatment of `double` and `long`
 
 ## 관련 퀘스트
-- [[Q12 동시성과 메모리 모델]]
+- [[Q12-concurrency-and-memory-model|Q12 동시성과 메모리 모델]]
 
 ## 내 질문
 <!-- 이 장을 읽으며 생긴 질문을 적는다 -->

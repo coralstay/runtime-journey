@@ -8,7 +8,7 @@ tags: [map, jls]
 ---
 # JLS 15장 · Expressions
 
-> [[JLS-map]] · [원문](https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html) · 실습 `labs/jvm` · 도구 [[tool-jvm]] (`javac`, `jshell`)
+> [[jls-map|JLS-map]] · [원문](https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html) · 실습 `labs/jvm` · 도구 [[tool-jvm]] (`javac`, `jshell`)
 
 ## 절 (체크 = 내가 쓴 코넬 노트가 있음)
 - [ ] §15.1 Evaluation, Denotation, and Result
@@ -42,8 +42,8 @@ tags: [map, jls]
 - [ ] §15.29 Constant Expressions
 
 ## 관련 퀘스트
-- [[Q02 같은 덧셈, 세 런타임]]
-- [[Q03 평가 순서]]
+- [[Q02-same-addition-three-execution-paths|Q02 같은 덧셈, 세 실행 경로]]
+- [[Q03-evaluation-order|Q03 평가 순서]]
 
 ## 내 질문
 <!-- 이 장을 읽으며 생긴 질문을 적는다 -->

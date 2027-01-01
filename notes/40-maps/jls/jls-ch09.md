@@ -8,7 +8,7 @@ tags: [map, jls]
 ---
 # JLS 9장 · Interfaces
 
-> [[JLS-map]] · [원문](https://docs.oracle.com/javase/specs/jls/se25/html/jls-9.html) · 실습 `labs/jvm` · 도구 [[tool-jvm]] (`javac`, `jshell`)
+> [[jls-map|JLS-map]] · [원문](https://docs.oracle.com/javase/specs/jls/se25/html/jls-9.html) · 실습 `labs/jvm` · 도구 [[tool-jvm]] (`javac`, `jshell`)
 
 ## 절 (체크 = 내가 쓴 코넬 노트가 있음)
 - [ ] §9.1 Interface Declarations

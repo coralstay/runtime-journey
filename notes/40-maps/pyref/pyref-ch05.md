@@ -8,7 +8,7 @@ tags: [map, pyref]
 ---
 # PyRef 5장 · The import system
 
-> [[PyRef-map]] · [원문](https://docs.python.org/3.14/reference/import.html) · 실습 `labs/cpython` · 도구 [[tool-cpython]] (`python -m dis`, `python -m ast`)
+> [[pyref-map|PyRef-map]] · [원문](https://docs.python.org/3.14/reference/import.html) · 실습 `labs/cpython` · 도구 [[tool-cpython]] (`python -m dis`, `python -m ast`)
 
 ## 절 (체크 = 내가 쓴 코넬 노트가 있음)
 - [ ] §5.1 importlib
@@ -22,7 +22,7 @@ tags: [map, pyref]
 - [ ] §5.9 References
 
 ## 관련 퀘스트
-- [[Q07 클래스 로딩과 import]]
+- [[Q07-class-loading-and-import|Q07 클래스 로딩과 import]]
 
 ## 내 질문
 <!-- 이 장을 읽으며 생긴 질문을 적는다 -->

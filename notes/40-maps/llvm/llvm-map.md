@@ -5,7 +5,7 @@ tags: [map, llvm]
 ---
 # LLVM (와 C) 지도
 
-> [[Home]] · LLVM Language Reference: https://llvm.org/docs/LangRef.html · 패스 목록: https://llvm.org/docs/Passes.html · C 표준 작업 초안 N3220(C23): https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf
+> [[00-START-HERE|Home]] · LLVM Language Reference: https://llvm.org/docs/LangRef.html · 패스 목록: https://llvm.org/docs/Passes.html · C 표준 작업 초안 N3220(C23): https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf
 > 실습 `labs/llvm` · 도구 [[tool-llvm]], [[tool-cmake]]
 
 C 소스를 `clang`으로 LLVM IR로 바꿔 **읽는** 것이 출발점입니다. C 표준은 "무엇이 정의되어 있나"를, IR은 "컴파일러가 그것을 어떻게 이해했나"를 보여 줍니다.
@@ -33,4 +33,4 @@ C 소스를 `clang`으로 LLVM IR로 바꿔 **읽는** 것이 출발점입니다
 - [ ] §6.2.5 / §6.3 정수 타입과 변환, 부호 있는 정수 넘침은 UB
 
 ## 관련 퀘스트
-- [[Q02 같은 덧셈, 세 런타임]] · [[Q03 평가 순서]] · [[Q04 정수가 넘치면]] · [[Q06 함수 호출 한 번의 비용]] · [[Q08 CMake로 C 빌드하기]] · [[Q11 예외는 어떻게 구현되나]]
+- [[Q02-same-addition-three-execution-paths|Q02 같은 덧셈, 세 실행 경로]] · [[Q03-evaluation-order|Q03 평가 순서]] · [[Q04-integer-overflow|Q04 정수가 넘치면]] · [[Q06-cost-of-one-function-call|Q06 함수 호출 한 번의 비용]] · [[Q08-build-c-with-cmake|Q08 CMake로 C 빌드하기]] · [[Q11-how-exceptions-are-implemented|Q11 예외는 어떻게 구현되나]]

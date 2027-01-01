@@ -8,7 +8,7 @@ tags: [map, jvms]
 ---
 # JVMS 1장 · Introduction
 
-> [[JVMS-map]] · [원문](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-1.html) · 실습 `labs/jvm` · 도구 [[tool-jvm]] (`javap -c -v -p`, `-Xlog:class+load`)
+> [[jvms-map|JVMS-map]] · [원문](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-1.html) · 실습 `labs/jvm` · 도구 [[tool-jvm]] (`javap -c -v -p`, `-Xlog:class+load`)
 
 ## 절 (체크 = 내가 쓴 코넬 노트가 있음)
 - [ ] §1.1 A Bit of History

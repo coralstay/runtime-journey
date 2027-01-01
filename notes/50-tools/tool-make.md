@@ -4,7 +4,7 @@ tags: [tool, build]
 ---
 # Make
 
-> [[Home]] · 설명서: https://www.gnu.org/software/make/manual/ · 퀘스트 [[Q01 빌드 도구 Make Gradle uv]]
+> [[00-START-HERE|Home]] · 설명서: https://www.gnu.org/software/make/manual/ · 실험 카드 [[Q01-build-tools-make-gradle-uv|Q01 빌드 도구 Make Gradle uv]]
 > macOS 기본 make는 **GNU Make 3.81**(2006년판)입니다. 새 기능(`.ONESHELL`, `.RECIPEPREFIX`, `$(file …)`)은 없습니다. 필요하면 `brew install make`로 `gmake`를 씁니다.
 
 ## 핵심 개념

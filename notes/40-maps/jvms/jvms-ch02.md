@@ -8,7 +8,7 @@ tags: [map, jvms]
 ---
 # JVMS 2장 · The Structure of the Java Virtual Machine
 
-> [[JVMS-map]] · [원문](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-2.html) · 실습 `labs/jvm` · 도구 [[tool-jvm]] (`javap -c -v -p`, `-Xlog:class+load`)
+> [[jvms-map|JVMS-map]] · [원문](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-2.html) · 실습 `labs/jvm` · 도구 [[tool-jvm]] (`javap -c -v -p`, `-Xlog:class+load`)
 
 ## 절 (체크 = 내가 쓴 코넬 노트가 있음)
 - [ ] §2.1 The `class` File Format
@@ -26,7 +26,7 @@ tags: [map, jvms]
 - [ ] §2.13 Public Design, Private Implementation
 
 ## 관련 퀘스트
-- [[Q02 같은 덧셈, 세 런타임]]
+- [[Q02-same-addition-three-execution-paths|Q02 같은 덧셈, 세 실행 경로]]
 
 ## 내 질문
 <!-- 이 장을 읽으며 생긴 질문을 적는다 -->

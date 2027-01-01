@@ -8,7 +8,7 @@ tags: [map, jls]
 ---
 # JLS 14장 · Blocks, Statements, and Patterns
 
-> [[JLS-map]] · [원문](https://docs.oracle.com/javase/specs/jls/se25/html/jls-14.html) · 실습 `labs/jvm` · 도구 [[tool-jvm]] (`javac`, `jshell`)
+> [[jls-map|JLS-map]] · [원문](https://docs.oracle.com/javase/specs/jls/se25/html/jls-14.html) · 실습 `labs/jvm` · 도구 [[tool-jvm]] (`javac`, `jshell`)
 
 ## 절 (체크 = 내가 쓴 코넬 노트가 있음)
 - [ ] §14.1 Normal and Abrupt Completion of Statements
@@ -36,7 +36,7 @@ tags: [map, jls]
 - [ ] §14.30 Patterns
 
 ## 관련 퀘스트
-- [[Q11 예외는 어떻게 구현되나]]
+- [[Q11-how-exceptions-are-implemented|Q11 예외는 어떻게 구현되나]]
 
 ## 내 질문
 <!-- 이 장을 읽으며 생긴 질문을 적는다 -->

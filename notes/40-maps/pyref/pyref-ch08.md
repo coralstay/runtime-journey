@@ -8,7 +8,7 @@ tags: [map, pyref]
 ---
 # PyRef 8장 · Compound statements
 
-> [[PyRef-map]] · [원문](https://docs.python.org/3.14/reference/compound_stmts.html) · 실습 `labs/cpython` · 도구 [[tool-cpython]] (`python -m dis`, `python -m ast`)
+> [[pyref-map|PyRef-map]] · [원문](https://docs.python.org/3.14/reference/compound_stmts.html) · 실습 `labs/cpython` · 도구 [[tool-cpython]] (`python -m dis`, `python -m ast`)
 
 ## 절 (체크 = 내가 쓴 코넬 노트가 있음)
 - [ ] §8.1 The if statement
@@ -24,7 +24,7 @@ tags: [map, pyref]
 - [ ] §8.11 Annotations
 
 ## 관련 퀘스트
-- [[Q11 예외는 어떻게 구현되나]]
+- [[Q11-how-exceptions-are-implemented|Q11 예외는 어떻게 구현되나]]
 
 ## 내 질문
 <!-- 이 장을 읽으며 생긴 질문을 적는다 -->

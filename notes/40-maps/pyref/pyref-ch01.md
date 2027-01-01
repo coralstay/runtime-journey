@@ -8,7 +8,7 @@ tags: [map, pyref]
 ---
 # PyRef 1장 · Introduction
 
-> [[PyRef-map]] · [원문](https://docs.python.org/3.14/reference/introduction.html) · 실습 `labs/cpython` · 도구 [[tool-cpython]] (`python -m dis`, `python -m ast`)
+> [[pyref-map|PyRef-map]] · [원문](https://docs.python.org/3.14/reference/introduction.html) · 실습 `labs/cpython` · 도구 [[tool-cpython]] (`python -m dis`, `python -m ast`)
 
 ## 절 (체크 = 내가 쓴 코넬 노트가 있음)
 - [ ] §1.1 Alternate Implementations

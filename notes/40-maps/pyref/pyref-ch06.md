@@ -8,7 +8,7 @@ tags: [map, pyref]
 ---
 # PyRef 6장 · Expressions
 
-> [[PyRef-map]] · [원문](https://docs.python.org/3.14/reference/expressions.html) · 실습 `labs/cpython` · 도구 [[tool-cpython]] (`python -m dis`, `python -m ast`)
+> [[pyref-map|PyRef-map]] · [원문](https://docs.python.org/3.14/reference/expressions.html) · 실습 `labs/cpython` · 도구 [[tool-cpython]] (`python -m dis`, `python -m ast`)
 
 ## 절 (체크 = 내가 쓴 코넬 노트가 있음)
 - [ ] §6.1 Arithmetic conversions
@@ -30,8 +30,8 @@ tags: [map, pyref]
 - [ ] §6.17 Operator precedence
 
 ## 관련 퀘스트
-- [[Q02 같은 덧셈, 세 런타임]]
-- [[Q03 평가 순서]]
+- [[Q02-same-addition-three-execution-paths|Q02 같은 덧셈, 세 실행 경로]]
+- [[Q03-evaluation-order|Q03 평가 순서]]
 
 ## 내 질문
 <!-- 이 장을 읽으며 생긴 질문을 적는다 -->

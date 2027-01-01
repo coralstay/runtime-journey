@@ -8,7 +8,7 @@ tags: [map, pyref]
 ---
 # PyRef 2장 · Lexical analysis
 
-> [[PyRef-map]] · [원문](https://docs.python.org/3.14/reference/lexical_analysis.html) · 실습 `labs/cpython` · 도구 [[tool-cpython]] (`python -m dis`, `python -m ast`)
+> [[pyref-map|PyRef-map]] · [원문](https://docs.python.org/3.14/reference/lexical_analysis.html) · 실습 `labs/cpython` · 도구 [[tool-cpython]] (`python -m dis`, `python -m ast`)
 
 ## 절 (체크 = 내가 쓴 코넬 노트가 있음)
 - [ ] §2.1 Line structure

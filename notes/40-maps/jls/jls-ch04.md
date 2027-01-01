@@ -8,7 +8,7 @@ tags: [map, jls]
 ---
 # JLS 4장 · Types, Values, and Variables
 
-> [[JLS-map]] · [원문](https://docs.oracle.com/javase/specs/jls/se25/html/jls-4.html) · 실습 `labs/jvm` · 도구 [[tool-jvm]] (`javac`, `jshell`)
+> [[jls-map|JLS-map]] · [원문](https://docs.oracle.com/javase/specs/jls/se25/html/jls-4.html) · 실습 `labs/jvm` · 도구 [[tool-jvm]] (`javac`, `jshell`)
 
 ## 절 (체크 = 내가 쓴 코넬 노트가 있음)
 - [ ] §4.1 The Kinds of Types and Values
@@ -25,7 +25,7 @@ tags: [map, jls]
 - [ ] §4.12 Variables
 
 ## 관련 퀘스트
-- [[Q04 정수가 넘치면]]
+- [[Q04-integer-overflow|Q04 정수가 넘치면]]
 
 ## 내 질문
 <!-- 이 장을 읽으며 생긴 질문을 적는다 -->
