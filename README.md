@@ -42,7 +42,7 @@
 |---|---|---|
 | **IntelliJ IDEA** (기본 작업 공간) | 비공개 작업 복사본의 루트 | Java(Gradle 자동 가져오기), Python(**Python 플러그인 설치 필요**), Makefile, 내장 터미널, **AI 채팅** |
 | IdeaVim (선택 플러그인) | IntelliJ 편집기 안 | IntelliJ에서 Vim 모드·Dot Formula로 편집. [안내](notes/50-tools/tool-ideavim.md) |
-| PostgreSQL 19 · Valkey 8 (선택) | Docker 로컬 격리 컨테이너 | Q14·Q15 시작, Q19·Q20 진단, Q21–Q23 복구 실험 |
+| PostgreSQL 19 · Valkey 8 (선택) | Docker 로컬 격리 컨테이너 | Q14·Q15 시작, Q19·Q20 진단, Q21–Q23 복구, Q26·Q29 schema·권한 실험 |
 | **Obsidian** (선택) | 저장소 밖의 개인 비공개 보관함 | 학습 기록·링크 그래프. 프로젝트의 `notes/`를 개인 기록용 보관함으로 쓰지 않습니다. |
 | CLion (선택) | 비공개 작업 복사본의 `labs/llvm/` | Q08(CMake)부터 C 디버깅이 필요할 때 |
 
@@ -56,7 +56,7 @@
 ### 필요한 도구
 - 공통 실습: IntelliJ IDEA, JDK 25, GNU Make 3.81, `uv`, Python 3.14, LLVM 23. 저장소에 포함된 Gradle Wrapper가 Gradle 9를 실행하므로 별도 전역 Gradle 설치는 필요하지 않습니다.
 - IntelliJ에서 Python 파일을 편집할 때는 Python 플러그인이 필요합니다. `make doctor`는 JDK·Gradle Wrapper·`uv`/Python·LLVM·Make를 확인합니다.
-- CMake는 Q08 등 후속 카드에서, Docker 호환 컨테이너 런타임은 선택 실험 Q14·Q15·Q19–Q23에서 필요합니다. Q18은 LLVM `clang++`와 지원되는 ASan·UBSan·TSan runtime을 사용합니다. Q24는 직접 서비스 장애를 주입하지 않는 훈련 설계 카드이며, 실제 staging/game day에는 조직이 승인한 환경과 담당자가 별도로 필요합니다. IdeaVim, Obsidian, CLion, IDE AI 기능은 선택 사항입니다.
+- CMake는 Q08 등 후속 카드에서, Docker 호환 컨테이너 런타임은 선택 실험 Q14·Q15·Q19–Q23·Q26·Q29에서 필요합니다. Q18은 LLVM `clang++`와 지원되는 ASan·UBSan·TSan runtime을 사용합니다. Q24와 Q30은 직접 서비스 장애를 주입하지 않는 훈련 카드이며, 실제 staging/game day에는 조직이 승인한 환경과 담당자가 별도로 필요합니다. IdeaVim, Obsidian, CLion, IDE AI 기능은 선택 사항입니다.
 - `make setup`은 Python 의존성과 Gradle 작업을 준비하며 다운로드가 발생할 수 있지만, `uv`, JDK, Make, LLVM 같은 시스템 도구 자체를 모두 설치해 주지는 않습니다. 첫 실행에는 네트워크가 필요할 수 있습니다.
 - LLVM 경로 기본값은 macOS Apple Silicon Homebrew의 `/opt/homebrew/opt/llvm/bin`입니다. 다른 설치 위치에서는 `LLVM_BIN`을 지정해야 합니다. Windows/Linux 및 다른 도구 조합은 이 안내에서 검증되지 않았습니다.
 
@@ -65,7 +65,7 @@
 `Q00`, `H1`, `___`, 코드 파일 경로 같은 표기가 낯설다면 먼저 [처음 실험 카드의 표기와 코드 읽기](notes/50-tools/reading-first-experiment-cards.md)를 읽어 보세요.
 IntelliJ에서 Vim 방식으로 편집하려면 [IdeaVim 안내](notes/50-tools/tool-ideavim.md)를 오른쪽 편집기 분할에 열고 탭을 고정해 두세요. 별도 Neovim 실행 안내는 [Neovim 편집 치트시트](notes/50-tools/tool-nvim.md)에 있습니다.
 
-마크다운 파일명은 `~/Learning`의 번호와 영문 하이픈 관례를 따릅니다. 시작 문서는 `00-START-HERE.md`, 실험 카드는 `Qnn-영문-주제.md`, 지도·도구 문서는 소문자 하이픈 이름입니다. 파일을 옮겨도 카드 식별자 `Q00`–`Q24`, frontmatter의 `id`, `make q Q=nn` 사용법은 바뀌지 않습니다. 이전 파일 경로를 즐겨찾기나 외부 문서에 저장했다면 새 경로로 갱신하세요. Obsidian 내부 링크는 한국어 표시명을 유지합니다.
+마크다운 파일명은 `~/Learning`의 번호와 영문 하이픈 관례를 따릅니다. 시작 문서는 `00-START-HERE.md`, 실험 카드는 `Qnn-영문-주제.md`, 지도·도구 문서는 소문자 하이픈 이름입니다. 파일을 옮겨도 카드 식별자 `Q00`–`Q31`, frontmatter의 `id`, `make q Q=nn` 사용법은 바뀌지 않습니다. 이전 파일 경로를 즐겨찾기나 외부 문서에 저장했다면 새 경로로 갱신하세요. Obsidian 내부 링크는 한국어 표시명을 유지합니다.
 
 ## 4. 폴더 구성
 ```
@@ -81,7 +81,7 @@ runtime-journey/
 │  └─ build/    make/  gradle/  tests/
 ├─ notes/                    ← 공개 교안·지도·도구 문서 (개인 vault 아님)
 │  ├─ 00-START-HERE.md
-│  ├─ quests/        Q00 … Q24 실험 카드 (Qnn-영문-주제.md)
+│  ├─ quests/        Q00 … Q31 실험 카드 (Qnn-영문-주제.md)
 │  ├─ 00-inbox/      질문 기록용 디렉터리 구조; 실제 개인 질문은 저장소 밖에 기록
 │  ├─ 10-hypothesis/ 가설 기록용 디렉터리 구조; 실제 개인 예측은 저장소 밖에 기록
 │  ├─ 20-cornell/    원문 노트용 디렉터리 구조; 실제 개인 노트는 저장소 밖에 기록
@@ -127,7 +127,7 @@ assertEquals(___, EvaluationOrder.compoundSavesLeft());   // Java 2  ← ___ 를
 | `make notes` | 현재 작업 복사본의 `notes/`만 점검. 별도 개인 보관함은 읽거나 검사하지 않음 |
 | `make check` | 커밋 전에 전부 확인 |
 
-권장 기본 순서는 Q00 → Q01 → Q02 → Q03입니다. Q04–Q13에는 주제별 첫 실험이 있지만 전체 교안은 계획 상태입니다. 관심사에 따라 [JVM 메모리 Q10 → Q16](notes/quests/Q10-gc-and-memory.md), [JVM 동시성 Q12 → Q17](notes/quests/Q12-concurrency-and-memory-model.md), [C++ 수명·sanitizer Q18](notes/quests/Q18-cpp-memory-and-sanitizers.md), [PostgreSQL Q14 → Q19 → Q21 → Q22](notes/quests/Q14-postgresql-modeling-and-concurrency.md), [Valkey Q15 → Q20 → Q23](notes/quests/Q15-valkey-data-structures-and-memory.md), [복합 장애 game day Q24](notes/quests/Q24-incident-recovery-game-day.md)로 이어갈 수 있습니다. Q09에서 JFR 관찰을 더하려면 [Q16](notes/quests/Q16-jvm-memory-diagnostics.md)을 참고합니다. `make q`는 JVM·CPython·C/LLVM 실습 테스트를 실행할 뿐이며, PostgreSQL·Valkey 카드는 Docker 격리 환경에서 직접 관찰합니다.
+권장 기본 순서는 Q00 → Q01 → Q02 → Q03입니다. Q04–Q13에는 주제별 첫 실험이 있지만 전체 교안은 계획 상태입니다. 관심사에 따라 [JVM 메모리 Q10 → Q16](notes/quests/Q10-gc-and-memory.md), [JVM 동시성 Q12 → Q17](notes/quests/Q12-concurrency-and-memory-model.md), Java/JVM 서비스 신뢰성은 [Q27](notes/quests/Q27-timeout-retry-idempotency.md) → [Q28](notes/quests/Q28-observability-and-load.md) → [Q31](notes/quests/Q31-java-jvm-service-reliability.md) 순으로 비교할 수 있습니다. 그 밖에 [C++ 수명·sanitizer Q18](notes/quests/Q18-cpp-memory-and-sanitizers.md), [PostgreSQL Q14 → Q19 → Q21 → Q22 → Q26 → Q29](notes/quests/Q14-postgresql-modeling-and-concurrency.md), [Valkey Q15 → Q20 → Q23](notes/quests/Q15-valkey-data-structures-and-memory.md), [배포 Q13 → Q25 → Q26](notes/quests/Q13-packaging-and-deployment.md), [복합 장애 Q24 → 통합 훈련 Q30](notes/quests/Q24-incident-recovery-game-day.md)로 이어갈 수 있습니다. `make q`는 JVM·CPython·C/LLVM 실습 테스트를 실행할 뿐이며, PostgreSQL·Valkey 카드는 Docker 격리 환경에서 직접 관찰합니다.
 
 ### 심화 경로의 범위
 
@@ -136,8 +136,11 @@ assertEquals(___, EvaluationOrder.compoundSavesLeft());   // Java 2  ← ___ 를
 - **PostgreSQL:** Q19는 실행 계획·인덱스·통계·vacuum·논리 dump/restore, Q21은 한 컨테이너 안의 base backup/WAL PITR, Q22는 내부 network에서 비동기 replica의 관찰·수동 promote를 실험합니다. 독립 백업 보관·보안·자동 failover·다중 호스트·실제 부하와 복구 목표 검증은 포함하지 않습니다.
 - **Valkey:** Q20은 memory/eviction·RDB/AOF 재시작, Q23은 Sentinel의 quorum·primary 승격을 격리 환경에서 관찰합니다. split-brain partition 실험, 외부 백업, 실제 client 통합과 데이터 durability 보장은 포함하지 않습니다.
 - **Incident recovery:** Q24는 SLI·MTD·RTO/RPO를 정의하고 table-top → 격리 실험 → 승인된 non-production game day로 연결합니다. 실제 production fault injection은 기본 실습이 아니며 서비스 소유자 승인·abort 기준·rollback/restore 담당자가 없는 경우 진행하지 않습니다.
+- **배포·데이터 변경:** Q25는 loopback 서비스의 release 전환·롤백 모델, Q26은 PostgreSQL expand/backfill/contract와 앱 호환성을 작은 테이블로 실험합니다. 이들만으로 다중 인스턴스 배포·대형 테이블 migration·무중단 변경을 검증하지 않습니다.
+- **요청 신뢰성·관측:** Q27은 Python loopback HTTP에서 timeout 뒤 결과 불확정성과 멱등성, Q28은 요청량·오류·latency 및 제한된 동시 부하를 실험합니다. Q31은 Java/JVM의 같은 요청 신뢰성 문제를 JDK `HttpServer`, worker thread와 `jcmd` thread dump로 관찰합니다. durable exactly-once 처리·production SLO·용량을 보장하지 않습니다.
+- **보안·협업:** Q29는 PostgreSQL local disposable server에서 최소 권한을, Q30은 Q25–Q29를 연결하는 tabletop/승인된 non-production 훈련과 증거 기반 평가를 다룹니다. 네트워크 보안 전체나 실제 팀·production 역량을 카드만으로 입증하지 않습니다.
 
-이 경로들은 실무의 기반 개념과 진단 습관을 보강하지만, 몇 개의 카드만으로 업무 투입 가능한 숙련이나 운영 권한을 보장하지 않습니다. representative workload, 실제 관측성, 코드 리뷰, 안전한 incident·restore drill이 별도로 필요합니다.
+이 경로들은 앞서 확인한 실무 공백을 각각 연습할 수 있게 보강하지만, 몇 개의 카드만으로 업무 투입 가능한 숙련이나 운영 권한을 보장하지 않습니다. representative workload, 실제 관측성, 코드 리뷰, 조직 승인 아래 반복하는 incident·restore drill이 별도로 필요합니다. 각 카드의 예측·실제 결과·개인 평가 기록은 공개 저장소 밖에 둡니다.
 
 ## 8. 개인 학습 기록
 가설·예측·실제 결과·코넬 노트·zettel·inbox는 **저장소 밖의 개인 비공개 보관함**에 둡니다. 저장소의 `_templates/`는 형식 참고용이며 개인 기록을 여기에 추가하지 않습니다. 보관함을 Obsidian으로 관리한다면 별도의 vault로 열고, 저장소의 `notes/`를 vault로 지정하지 마세요.

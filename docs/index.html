@@ -171,8 +171,8 @@
             <div class="path-topline"><span class="path-icon" aria-hidden="true">J</span><span class="status status-mixed">기초 후 선택</span></div>
             <h3>Java와 JVM</h3>
             <p>소스 코드에서 bytecode, 클래스 로딩, JIT·GC, 예외와 동시성까지 이어 봅니다.</p>
-            <p class="route-chips"><a href="#q02">Q02</a><a href="#q06">Q06</a><a href="#q07">Q07</a><a href="#q09">Q09</a><a href="#q10">Q10</a><a href="#q11">Q11</a><a href="#q12">Q12</a><a href="#q13">Q13</a><a href="#q16">Q16</a><a href="#q17">Q17</a><a href="#q24">Q24</a></p>
-            <p class="path-footnote">Q06–Q13은 첫 실험과 미완성 계획이 함께 있습니다. Q16·Q17은 JVM 진단, Q24는 DB 계층과 함께 하는 복합 장애 훈련 설계입니다.</p>
+            <p class="route-chips"><a href="#q02">Q02</a><a href="#q06">Q06</a><a href="#q07">Q07</a><a href="#q09">Q09</a><a href="#q10">Q10</a><a href="#q11">Q11</a><a href="#q12">Q12</a><a href="#q13">Q13</a><a href="#q16">Q16</a><a href="#q17">Q17</a><a href="#q27">Q27</a><a href="#q28">Q28</a><a href="#q31">Q31</a><a href="#q24">Q24</a></p>
+            <p class="path-footnote">Q06–Q13은 첫 실험과 미완성 계획이 함께 있습니다. Q16·Q17은 JVM 진단, Q27·Q28은 Python 서비스 신뢰성·관측 실험, Q31은 같은 문제를 Java/JVM thread 관점에서 비교합니다. Q24는 DB 계층과 함께 하는 복합 장애 훈련 설계입니다.</p>
           </article>
 
           <article class="path-card">
@@ -203,8 +203,15 @@
             <div class="path-topline"><span class="path-icon" aria-hidden="true">DB</span><span class="status status-optional">선택 실험</span></div>
             <h3>데이터 시스템</h3>
             <p>관계형 모델링·정규화와 PostgreSQL의 MVCC·락, Valkey 자료구조·메모리·영속성을 별도 서버 실험으로 다룹니다.</p>
-            <p class="route-chips"><a href="#q14">Q14 PostgreSQL</a><a href="#q19">Q19 운영</a><a href="#q21">Q21 PITR</a><a href="#q22">Q22 PG failover</a><a href="#q15">Q15 Valkey</a><a href="#q20">Q20 운영</a><a href="#q23">Q23 Sentinel</a><a href="#q24">Q24 game day</a></p>
-            <p class="path-footnote">시작 카드 뒤에 질의 계획·PITR·failover·훈련 설계로 확장합니다. Docker 내부 network와 새 일회용 컨테이너 절차를 따르세요.</p>
+            <p class="route-chips"><a href="#q14">Q14 PostgreSQL</a><a href="#q19">Q19 운영</a><a href="#q21">Q21 PITR</a><a href="#q22">Q22 PG failover</a><a href="#q26">Q26 migration</a><a href="#q29">Q29 권한</a><a href="#q15">Q15 Valkey</a><a href="#q20">Q20 운영</a><a href="#q23">Q23 Sentinel</a><a href="#q24">Q24 game day</a><a href="#q30">Q30 통합 훈련</a></p>
+            <p class="path-footnote">시작 카드 뒤에 질의 계획·복구·schema migration·최소 권한·훈련 설계로 확장합니다. Docker 격리 카드는 새 일회용 자원만 사용하세요.</p>
+          </article>
+          <article class="path-card">
+            <div class="path-topline"><span class="path-icon" aria-hidden="true">↻</span><span class="status status-optional">선택 심화</span></div>
+            <h3>배포·신뢰성·운영</h3>
+            <p>릴리스와 데이터 변경을 안전하게 다루고, timeout·재시도·사용자 지표·팀 대응을 근거로 연습합니다.</p>
+            <p class="route-chips"><a href="#q13">Q13 패키징</a><a href="#q25">Q25 배포·롤백</a><a href="#q26">Q26 migration</a><a href="#q27">Q27 재시도</a><a href="#q28">Q28 관측·부하</a><a href="#q29">Q29 권한</a><a href="#q30">Q30 팀 훈련</a></p>
+            <p class="path-footnote">로컬·격리 실험은 production 배포·용량·보안을 보증하지 않습니다. 실제 팀 훈련에는 별도 승인과 중단 기준이 필요합니다.</p>
           </article>
         </div>
         <div class="future-track">
@@ -245,6 +252,13 @@
           <a class="catalog-row" id="q22" href="https://github.com/coralstay/runtime-journey/blob/main/notes/quests/Q22-postgresql-streaming-replication-failover.md"><span class="catalog-id">Q22</span><span class="catalog-title">PostgreSQL streaming replication과 failover</span><span class="status status-optional">선택 심화</span><span class="catalog-arrow" aria-hidden="true">↗</span></a>
           <a class="catalog-row" id="q23" href="https://github.com/coralstay/runtime-journey/blob/main/notes/quests/Q23-valkey-sentinel-failover.md"><span class="catalog-id">Q23</span><span class="catalog-title">Valkey Sentinel failover</span><span class="status status-optional">선택 심화</span><span class="catalog-arrow" aria-hidden="true">↗</span></a>
           <a class="catalog-row" id="q24" href="https://github.com/coralstay/runtime-journey/blob/main/notes/quests/Q24-incident-recovery-game-day.md"><span class="catalog-id">Q24</span><span class="catalog-title">복합 장애 대응과 복구 game day</span><span class="status status-optional">선택 심화·훈련 설계</span><span class="catalog-arrow" aria-hidden="true">↗</span></a>
+          <a class="catalog-row" id="q25" href="https://github.com/coralstay/runtime-journey/blob/main/notes/quests/Q25-deployment-and-rollback.md"><span class="catalog-id">Q25</span><span class="catalog-title">배포·상태 확인·롤백</span><span class="status status-optional">선택 실험</span><span class="catalog-arrow" aria-hidden="true">↗</span></a>
+          <a class="catalog-row" id="q26" href="https://github.com/coralstay/runtime-journey/blob/main/notes/quests/Q26-database-migration.md"><span class="catalog-id">Q26</span><span class="catalog-title">PostgreSQL schema migration</span><span class="status status-optional">선택 실험</span><span class="catalog-arrow" aria-hidden="true">↗</span></a>
+          <a class="catalog-row" id="q27" href="https://github.com/coralstay/runtime-journey/blob/main/notes/quests/Q27-timeout-retry-idempotency.md"><span class="catalog-id">Q27</span><span class="catalog-title">timeout·retry·멱등성</span><span class="status status-optional">선택 실험</span><span class="catalog-arrow" aria-hidden="true">↗</span></a>
+          <a class="catalog-row" id="q28" href="https://github.com/coralstay/runtime-journey/blob/main/notes/quests/Q28-observability-and-load.md"><span class="catalog-id">Q28</span><span class="catalog-title">사용자 지표·관측성과 제한된 부하</span><span class="status status-optional">선택 실험</span><span class="catalog-arrow" aria-hidden="true">↗</span></a>
+          <a class="catalog-row" id="q29" href="https://github.com/coralstay/runtime-journey/blob/main/notes/quests/Q29-postgresql-least-privilege.md"><span class="catalog-id">Q29</span><span class="catalog-title">PostgreSQL 역할과 최소 권한</span><span class="status status-optional">선택 실험</span><span class="catalog-arrow" aria-hidden="true">↗</span></a>
+          <a class="catalog-row" id="q30" href="https://github.com/coralstay/runtime-journey/blob/main/notes/quests/Q30-practical-team-drill.md"><span class="catalog-id">Q30</span><span class="catalog-title">변경·운영·장애 대응 통합 훈련</span><span class="status status-optional">훈련 설계</span><span class="catalog-arrow" aria-hidden="true">↗</span></a>
+          <a class="catalog-row" id="q31" href="https://github.com/coralstay/runtime-journey/blob/main/notes/quests/Q31-java-jvm-service-reliability.md"><span class="catalog-id">Q31</span><span class="catalog-title">Java/JVM 서비스 요청 신뢰성과 스레드 진단</span><span class="status status-optional">선택 실험</span><span class="catalog-arrow" aria-hidden="true">↗</span></a>
         </div>
       </section>
 

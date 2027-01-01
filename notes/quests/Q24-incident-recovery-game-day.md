@@ -8,6 +8,8 @@ runtimes: [jvm, postgresql, valkey]
 
 > [[00-START-HERE|시작 안내]] · [[Q16-jvm-memory-diagnostics|Q16 JVM 메모리 진단]] · [[Q17-jvm-concurrency-diagnostics|Q17 JVM 동시성 진단]] · [[Q21-postgresql-pitr|Q21 PostgreSQL PITR]] · [[Q22-postgresql-streaming-replication-failover|Q22 PostgreSQL failover]] · [[Q23-valkey-sentinel-failover|Q23 Valkey Sentinel failover]]
 
+배포·migration·timeout/retry·관측·권한을 함께 훈련하는 선택 경로는 [[Q30-practical-team-drill|Q30 통합 운영 훈련]]에서 이어집니다.
+
 ## 왜
 
 실제 장애는 JVM 프로세스, 연결 풀, 데이터베이스 복제·복구, 관측·의사소통이 겹칩니다. 복구 명령을 아는 것만으로는 서비스 복구가 증명되지 않습니다. 누가 결정을 내리고, 어떤 사용자 요청을 정상으로 볼지, 복구 데이터의 정확성을 누가 확인할지 사전에 합의하고 반복 훈련해야 합니다.

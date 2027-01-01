@@ -158,6 +158,7 @@ docker exec "$RJ_POSTGRESQL" pg_restore -U postgres -d journey_restore /tmp/rj-q
 5. backup restore drill은 별도의 복구 목표·복사본·시간 측정과 함께 설계합니다. SQL 결과 한 번으로 복구 가능성을 선언하지 않습니다.
 
 WAL archive 기반 PITR은 [[Q21-postgresql-pitr|Q21 PostgreSQL PITR]], streaming replication·수동 promote는 [[Q22-postgresql-streaming-replication-failover|Q22 PostgreSQL failover]]에서 각각 분리해 실험합니다.
+구·신 앱과 schema가 공존하는 migration은 [[Q26-database-migration|Q26]]에서, PostgreSQL 역할·최소 권한은 [[Q29-postgresql-least-privilege|Q29]]에서 확인합니다.
 
 ## 완료 조건
 

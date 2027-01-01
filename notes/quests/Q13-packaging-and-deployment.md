@@ -38,3 +38,5 @@ jar --list --file labs/jvm/build/libs/jvm-0.1.0.jar
 
 ## 심화 읽을 곳과 도구 (계획)
 `jdeps`, `jlink` · `uv build` · [[tool-uv]]
+
+배포 버전 전환·검증·롤백은 [[Q25-deployment-and-rollback|Q25]]에서, schema 변경과 앱 호환성은 [[Q26-database-migration|Q26]]에서 작은 실험으로 이어갑니다.
