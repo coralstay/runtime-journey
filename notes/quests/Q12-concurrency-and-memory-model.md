@@ -46,6 +46,7 @@ java -cp labs/jvm/scratch/q12/classes journey.q12.JoinProbe
 - 출력과 근거 문장을 기록한 뒤 `join()`을 제거하고 예측을 다시 씁니다. 한 번 또는 여러 번 실행한 결과로 안전성을 증명하지 않습니다.
 - 경쟁 상태를 만들어 결과를 기대하지 말고, 다음에는 동기화·원자 변수의 명세상 보장과 구현 관찰을 따로 설계합니다.
 - CPython의 GIL/free-threaded build와 C atomic ordering은 별도의 비교이며, 이 Java 실험의 결과를 다른 경로에 일반화하지 않습니다.
+- JMM의 volatile publication·복합 연산과 `jcmd Thread.print` 관찰은 [[Q17-jvm-concurrency-diagnostics|Q17 JVM 동시성 진단]]에서, C++ data race와 TSan은 [[Q18-cpp-memory-and-sanitizers|Q18 C++ 메모리와 sanitizer]]에서 이어서 봅니다.
 
 ## 후속 질문 후보 (계획)
 - Java에서 쓰기 스레드와 읽기 스레드 사이에 어떤 동기화 관계가 있어야 할까? [JLS §17.4.5](https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html#jls-17.4.5)의 happens-before를 먼저 확인한다.

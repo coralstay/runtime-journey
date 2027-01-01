@@ -17,7 +17,7 @@ Valkey는 여러 자료구조와 명령을 제공하는 in-memory 데이터 구�
 - [Key eviction](https://valkey.io/topics/lru-cache) · [Persistence](https://valkey.io/topics/persistence)
 
 ## 예측 먼저
-`10-hypothesis/`에 `Q15 가설`을 만들고 먼저 모델과 근거를 씁니다.
+저장소 밖의 개인 비공개 보관함에 `Q15 가설`을 만들고 먼저 모델과 근거를 씁니다. 이 카드는 공개 기준본이며 개인 예측·실제 결과를 저장소에 추가하지 않습니다.
 
 | H | 묻는 것 | 내 예측 / 근거 |
 |---|---|---|
@@ -35,7 +35,7 @@ Valkey는 여러 자료구조와 명령을 제공하는 in-memory 데이터 구�
 
 ## 따라 하며 생각하기
 
-실험 전에 `Q15 가설`에 아래 기록 틀을 직접 옮깁니다. 각 CLI 명령 묶음은 실행 전에 응답 형식과 상태 변화를 예측하고, 실행한 뒤 실제 출력·키·시간·서버 설정을 기록합니다. 결과를 미리 적지 않습니다.
+실험 전에 아래 기록 틀을 개인 보관함의 `Q15 가설`에 옮깁니다. 각 CLI 명령 묶음은 실행 전에 응답 형식과 상태 변화를 예측하고, 실행한 뒤 실제 출력·키·시간·서버 설정을 기록합니다. 결과를 미리 적지 않습니다. `make notes`는 저장소 밖의 이 기록을 검사하지 않습니다.
 
 | 실험 | 먼저 적을 내 예측·근거 | 관찰 후 기록할 실제·조건 |
 |---|---|---|
@@ -102,6 +102,7 @@ INFO MEMORY
 각 관찰은 Valkey 8 단일 노드·현재 설정·현재 workload에만 해당합니다. 예를 들어 한 번의 `MULTI`/`EXEC` 관찰만으로 SQL의 ACID rollback, replica failover 시 내구성, Cluster 전체의 원자성을 결론 내릴 수 없습니다. 지도에서 기능별 보장과 실패 조건을 별도 실험으로 이어 갑니다.
 
 - 자료구조별 key 설계·복잡도·hot key·큰 aggregate·pipelining·Streams/Pub/Sub·Functions/modules는 [[valkey-map|Valkey-map]] 순서로 확장합니다.
+- eviction·used memory/RSS·RDB/AOF 재시작 관찰은 [[Q20-valkey-memory-and-recovery|Q20 Valkey 메모리 압력과 복구 진단]]에서 별도 일회용 서버로 이어서 실험합니다.
 - `maxmemory`, `noeviction`, `allkeys-*`와 `volatile-*`, 근사 LRU/LFU, allocator fragmentation, replication/AOF buffer, background save의 copy-on-write를 각각 별도 예측으로 나눕니다.
 - Sentinel과 Cluster의 고가용성·분할, async replication의 write-loss window, ACL/TLS·backup·monitoring은 로컬 단일 서버 실험과 분리해 읽습니다.
 - PostgreSQL의 ACID 트랜잭션과 Valkey 명령/transaction semantics는 같은 것으로 가정하지 말고 보장별로 비교합니다.

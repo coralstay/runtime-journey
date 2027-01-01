@@ -44,6 +44,7 @@ print(observed() is None)
 - 노드 하나만 남기거나 순환을 끊으면 예측이 어떻게 바뀌는지 하나씩 바꿔 봅니다.
 - `gc.collect()` 전의 관찰을 다른 구현·실행과 일반화하지 않습니다.
 - JVM 수거 시점, C의 객체 수명·allocator, RSS와 heap 사용량은 별도의 실험으로 남깁니다. 이 실험에서 `System.gc()`나 프로세스 메모리 수치를 수거 보장으로 해석하지 않습니다.
+- JVM heap·JFR·NMT를 직접 비교하려면 [[Q16-jvm-memory-diagnostics|Q16 JVM 메모리 진단과 JFR]]을, C++ 객체 수명·RAII·sanitizer를 보려면 [[Q18-cpp-memory-and-sanitizers|Q18 C++ 메모리와 sanitizer]]를 이어서 진행합니다. 두 카드는 서로 다른 런타임·언어 모델입니다.
 
 ## 후속 질문 후보 (계획)
 - Java 객체에 닿는 참조를 없애면 수거 시점과 힙 통계는 어떻게 변할까? [JVMS §2.5.3](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-2.html#jvms-2.5.3)의 규격과 특정 GC의 관찰을 구분한다.

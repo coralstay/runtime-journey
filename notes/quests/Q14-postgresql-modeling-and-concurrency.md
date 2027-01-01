@@ -19,7 +19,7 @@ PostgreSQL은 SQL 질의를 처리하는 관계형 DBMS이자 client/server 구�
 - 세션 진단: [§9.28 System Information Functions and Operators](https://www.postgresql.org/docs/19/functions-info.html) (`pg_blocking_pids()`)
 
 ## 예측 먼저
-`10-hypothesis/`에 `Q14 가설`을 만들고, 원문을 읽기 전에 모델과 예측을 씁니다.
+저장소 밖의 개인 비공개 보관함에 `Q14 가설`을 만들고, 원문을 읽기 전에 모델과 예측을 씁니다. 이 카드와 표는 공개 기준본이며 개인 예측·실제 결과를 저장소에 추가하지 않습니다.
 
 | H | 묻는 것 | 내 예측 / 근거 |
 |---|---|---|
@@ -36,7 +36,7 @@ PostgreSQL은 SQL 질의를 처리하는 관계형 DBMS이자 client/server 구�
 
 ## 따라 하며 생각하기
 
-실험을 시작하기 전에 아래 기록 틀을 `Q14 가설`에 직접 옮깁니다. 각 실행 직전에 **그 단계에 해당하는 예측만** 적고, 관찰 후 실제 결과와 근거를 기록합니다. 이 카드의 질문은 모델을 연습할 표본이며, 모든 정규화·격리 수준·락 모드를 다루지는 않습니다.
+실험을 시작하기 전에 아래 기록 틀을 개인 보관함의 `Q14 가설`에 옮깁니다. 각 실행 직전에 **그 단계에 해당하는 예측만** 적고, 관찰 후 실제 결과와 근거를 기록합니다. 이 카드의 질문은 모델을 연습할 표본이며, 모든 정규화·격리 수준·락 모드를 다루지는 않습니다. `make notes`는 저장소 밖의 이 기록을 검사하지 않습니다.
 
 | 실험 | 먼저 적을 내 예측·근거 | 관찰 후 기록할 실제·조건 |
 |---|---|---|
@@ -147,6 +147,7 @@ WHERE l.pid IN (
 예약 표는 함수 종속성·키·제약과 갱신 이상을 토론하기 위한 작은 사례입니다. 실제 정규화는 업무 규칙에서 종속성을 도출해야 하며, 이 표만으로 모든 정규형이나 실무 모델링을 배웠다고 볼 수 없습니다. 같은 방식으로 두 세션의 예는 MVCC와 일부 락 경합만 보여 줍니다.
 
 - table lock의 8개 모드와 충돌표, row lock의 4개 모드, advisory lock, predicate lock/SSI, deadlock과 일관된 획득 순서를 [[postgresql-map|PostgreSQL-map]]에서 이어 읽습니다.
+- planner·인덱스·dead tuple·VACUUM·logical dump/restore의 제한된 운영 실험은 [[Q19-postgresql-query-plans-and-operations|Q19 PostgreSQL 질의 계획과 운영 진단]]에서 진행합니다.
 - 통과한 한 예측도 다른 isolation level, 두 행의 반대 순서 갱신, `NULL`/복합 키로 비틀어 재검증합니다.
 - 관찰을 JVM·CPython의 프로세스/스레드 메모리 모델과 혼동하지 말고, PostgreSQL의 세션·backend·snapshot 모델로 다시 설명합니다.
 

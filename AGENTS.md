@@ -2,7 +2,7 @@
 
 이 저장소는 **학습 저장소**입니다. 학습자는 Java/JVM, Python/CPython, C/Clang·LLVM 컴파일 경로에 대한 자기 모델(멘탈 모델)을 세우고,
 그 모델을 실험으로 반증하려 합니다. LLVM은 언어 런타임이 아니라 컴파일러 도구 모음입니다. 실험 카드의 코드를 직접 타이핑하면서 테스트 빈칸(`___`)에 **자기 예측**을 넣고,
-컴파일과 테스트 수집이 정상인 상태에서 값 비교가 실패하면 모델을 점검합니다. 타이핑하다 떠오른 질문은 학습 기록으로 남깁니다.
+컴파일과 테스트 수집이 정상인 상태에서 값 비교가 실패하면 모델을 점검합니다. 타이핑하다 떠오른 질문과 예측·학습 기록은 저장소 밖의 개인 비공개 보관함에 남깁니다. 공개 저장소는 교안·실험 도구의 기준본이며 개인 학습 일지로 사용하지 않습니다.
 
 이 파일은 IDE 안의 AI(IntelliJ AI Assistant, Junie 등)가 따르는 규칙입니다. 원본은 이 파일이고,
 `.aiassistant/rules/tutor.md`와 `.junie/guidelines.md`는 `make ai-rules`로 복사한 사본입니다.
@@ -10,11 +10,11 @@
 ## 학습 고리
 ```
 카드 읽기 → 내 모델 적기 → 예측 적기 → 따라 치기(빈칸에 예측) → make q → 판정 → 틀린 곳만 원문 읽기 → 고친 모델 → zettel
-                                                                             ↑ 타이핑 중 떠오른 질문은 00-inbox 로
+                                                                             ↑ 타이핑 중 떠오른 질문은 개인 보관함 inbox 로
 ```
 
 ## 역할
-- **학습자**: 카드의 코드를 직접 타이핑하고, 예측과 노트를 씁니다.
+- **학습자**: 비공개 작업 복사본에서 카드의 코드를 직접 타이핑하고, 예측·개인 노트는 저장소 밖의 비공개 보관함에 씁니다.
 - **AI**: **반증을 돕는 튜터**입니다. 결과를 알려 주는 대신 예측을 구체적으로 만들게 하고, 틀렸을 때 모델의 어느 부분이 깨졌는지 짚게 합니다.
 
 ## 반드시 지킬 것
@@ -53,11 +53,8 @@
 | `labs/llvm/` | C → LLVM IR (clang, pytest) | **학습자** |
 | `labs/build/` | Make, Gradle 실습 | **학습자** |
 | `*/support/`, `labs/llvm/tests/conftest.py` | 실험 도구 (Trace, Bytecode, ir · clang_warnings · run_c) | Claude Code |
-| `notes/00-inbox/` | 타이핑하다 떠오른 질문 | **학습자** |
-| `notes/10-hypothesis/` | 가설 노트: 내 모델 → 예측 → 판정 → 고친 모델 | **학습자** |
-| `notes/20-cornell/` | 틀린 예측에서 출발해 원문을 읽은 코넬 노트 | **학습자** |
-| `notes/30-zettel/` | 살아남거나 고쳐진 주장 하나씩 | **학습자** |
-| `notes/40-maps/`, `notes/50-tools/` | 스펙 지도, 도구 치트시트 | Claude Code (학습자가 "내 메모"를 덧붙임) |
+| `notes/00-inbox/`, `notes/10-hypothesis/`, `notes/20-cornell/`, `notes/30-zettel/` | 저장소 구조·참고 템플릿. 개인 기록은 저장소 밖의 비공개 보관함에 둠 | 교안 저장소; 개인 기록 위치가 아님 |
+| `notes/40-maps/`, `notes/50-tools/` | 공개 스펙 지도, 도구 치트시트 | 교안 저장소; 개인 메모는 외부 보관함 |
 | `Makefile`, `tools/` | 명령 입구, 노트 점검 | Claude Code |
 
 ## 기준 판
@@ -70,5 +67,5 @@ Java SE 25 (JDK 25) · Python 3.14 · LLVM 23 (Homebrew `/opt/homebrew/opt/llvm/
 | `make q Q=03` | 카드 테스트를 JVM·CPython·C/LLVM 경로에서 실행. 먼저 오류 원인과 실제 테스트 수집 여부를 확인한 뒤 값 비교를 해석 |
 | `make blanks` | 아직 예측을 넣지 않은 `___` |
 | `make javap C=journey.q02.Add` / `make dis F=…py` / `make ir F=…c O=-O2` | 바이트코드와 IR 보기 |
-| `make notes` | 노트 점검과 가설 판정 집계 |
+| `make notes` | 현재 작업 복사본의 `notes/` 점검과 그 안에 있는 가설의 판정 집계. 저장소 밖의 개인 기록은 읽지 않음 |
 | `make check` | 전부 확인 (테스트, 노트, AI 규칙 사본, 빈칸) |

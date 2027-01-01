@@ -25,7 +25,7 @@ runtimes: [build]
 - Gradle에는 초기화·구성·실행이라는 단계가 있고, task 등록·구성·실행은 서로 다른 사건입니다. H6–H8의 `println` 표식을 각 명령에서 예측한 뒤 Gradle Build Lifecycle과 Lazy Configuration 문서를 읽습니다.
 - `uv run`은 프로젝트 환경을 찾아 명령을 실행하지만, `uv`는 Python 언어 구현이나 컴파일러가 아닙니다.
 
-1. `10-hypothesis/`에 `Q01 가설` 노트를 hypothesis 템플릿으로 만듭니다. `quest: "[[Q01-build-tools-make-gradle-uv|Q01 빌드 도구 Make Gradle uv]]"`
+1. 저장소 밖의 개인 비공개 보관함에 `Q01 가설` 노트를 만듭니다. `notes/_templates/hypothesis.md`는 형식 참고용이며, 개인 예측을 공개 작업 복사본에 저장하지 않습니다. `quest`에는 Q01 카드 제목이나 공개 카드 URL을 적습니다.
 2. **내 모델**: "Make는 언제 다시 만드나", "Gradle 빌드 스크립트의 코드는 언제 실행되나"를 지금 생각대로 적습니다.
 3. 아래 H를 예측 표에 옮기고 예측과 근거를 채웁니다.
 
@@ -213,9 +213,9 @@ make q Q=01
 
 ## 완료 조건
 - [ ] `make q Q=01` 통과, 빈칸 없음
-- [ ] `Q01 가설`: verdict 판정, 틀린 H마다 "고친 모델"
-- [ ] 틀린 예측 하나 이상에 대해 원문을 읽은 코넬 노트 (`20-cornell/build/`, 예: `make-4.6-phony`)
-- [ ] zettel 1개: 살아남거나 고쳐진 주장. 예: "Gradle의 register 블록은 필요할 때만 실행된다"
+- [ ] 개인 비공개 보관함의 `Q01 가설`에 verdict를 판정하고, 틀린 H마다 "고친 모델"을 기록
+- [ ] 틀린 예측 하나 이상에 대해 원문을 읽은 개인 코넬 노트 (예: `make-4.6-phony`)
+- [ ] 개인 보관함에 zettel 1개: 살아남거나 고쳐진 주장
 - [ ] [[tool-make]], [[tool-gradle]], [[tool-uv]]의 "내 메모"에 한 줄씩
 
 ## 회고

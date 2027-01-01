@@ -43,5 +43,7 @@ dis.dis(add, adaptive=True)
 - CPython의 bytecode 특수화와 JIT 컴파일은 같은 것일까? [Python `dis`](https://docs.python.org/3.14/library/dis.html)와 [CPython JIT 구현 문서](https://github.com/python/cpython/blob/3.14/InternalDocs/jit.md)를 구분해 읽는다.
 - 같은 LLVM IR에 최적화 패스를 적용한 결과는 실행 중 컴파일의 증거일까? [LLVM `opt` 안내](https://llvm.org/docs/CommandGuide/opt.html)에서 도구의 입력·출력을 확인한다.
 
+JFR로 HotSpot compilation event를 더 살펴보거나, allocation·GC 사건과 heap 지표를 분리해 관찰하려면 [[Q16-jvm-memory-diagnostics|Q16 JVM 메모리 진단과 JFR]]을 이어서 진행한다. JFR event 하나만으로 성능 원인을 확정하지 않는다.
+
 ## 심화 읽을 곳과 도구 (계획)
 `-XX:+PrintCompilation`, `-XX:+PrintInlining` · `dis(adaptive=True)` · `opt -O2`, `lli`

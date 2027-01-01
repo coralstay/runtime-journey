@@ -171,7 +171,7 @@ public class CheckNotes {
     }
     System.out.println("가설");
     if (verdicts.isEmpty()) {
-      System.out.println("  아직 없음 (notes/10-hypothesis/ 에 _templates/hypothesis 로 만든다)");
+      System.out.println("  저장소 안에는 없음 (개인 가설 기록은 저장소 밖 비공개 보관함에 작성; 이 명령은 외부 보관함을 검사하지 않음)");
       return;
     }
     System.out.println("  노트   " + verdicts);
